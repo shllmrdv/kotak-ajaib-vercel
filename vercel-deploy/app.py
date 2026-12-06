@@ -28,6 +28,11 @@ def website():
     return FileResponse(ROOT / "snns.html", media_type="text/html")
 
 
+@app.get("/supabase-config.js")
+def supabase_config():
+    return FileResponse(ROOT / "supabase-config.js", media_type="application/javascript")
+
+
 @app.get("/api/health")
 def health():
     return {"ready": bool(os.environ.get("GEMINI_API_KEY"))}

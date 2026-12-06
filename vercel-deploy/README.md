@@ -1,7 +1,8 @@
 # Kotak Ajaib — Deploy ke Vercel
 
 Folder ini berisi website dan backend Gemini dalam satu project. Frontend
-mengakses endpoint `/api/health` dan `/api/chat` pada domain yang sama.
+mengakses endpoint `/api/health` dan `/api/chat` pada domain yang sama, serta
+Supabase untuk login lintas perangkat dan sinkronisasi status pengisian minat.
 
 ## 1. Upload isi folder ke GitHub
 
@@ -14,7 +15,8 @@ mengakses endpoint `/api/health` dan `/api/chat` pada domain yang sama.
 5. Klik **Create repository**.
 6. Di repository yang baru dibuat, klik **Add file → Upload files**.
 7. Dari folder `vercel-deploy` di komputer, unggah **isi foldernya**: `app.py`,
-   `snns.html`, `requirements.txt`, `README.md`, dan `.gitignore`. Jangan
+   `snns.html`, `supabase-config.js`, `requirements.txt`, `README.md`,
+   `.gitignore`, dan folder `supabase` yang berisi `schema.sql`. Jangan
    mengunggah folder `vercel-deploy` sebagai subfolder.
 8. Pastikan `app.py` dan `requirements.txt` terlihat langsung di halaman utama
    repository, lalu klik **Commit changes**.
@@ -105,7 +107,9 @@ redeploy.
 
 ## Keamanan dan biaya
 
-- Jangan menaruh API key di `snns.html`, `app.py`, atau repository GitHub.
+- Jangan menaruh API key Gemini di `snns.html`, `app.py`, atau repository GitHub.
+- `supabase-config.js` berisi Project URL dan publishable/anon key yang memang
+  digunakan browser. Jangan pernah menaruh key `service_role` di frontend.
 - Endpoint chat dapat diakses publik setelah website dideploy. Jaga API key dan
   pantau kuota serta penggunaan Gemini API.
 
@@ -114,3 +118,82 @@ Dokumentasi resmi:
 [FastAPI di Vercel](https://vercel.com/docs/frameworks/backend/fastapi),
 [Environment Variables](https://vercel.com/docs/environment-variables/managing-environment-variables),
 [Gemini models](https://ai.google.dev/gemini-api/docs/models).
+
+## Supabase untuk login dan rekap minat lintas perangkat
+
+Fitur sinkronisasi menyimpan **ID siswa, ID pengisian, dan waktu selesai saja**.
+Skor dan jawaban minat tetap tersimpan lokal di perangkat siswa. Rekap guru
+hanya menampilkan siswa dampingan yang sudah/belum mengisi, jumlah pengisian,
+dan waktu terakhir. Hasil game tidak dikirim ke Supabase.
+
+1. Buat project di [Supabase](https://supabase.com/) dan buka **SQL Editor**.
+2. Jalankan seluruh isi `supabase/schema.sql`. Script ini membuat profil,
+   event pengisian, trigger pendaftaran siswa, dan kebijakan Row Level Security.
+3. Buka **Project Settings → API**. Salin **Project URL** dan **publishable
+   key** (atau legacy **anon key**) ke `supabase-config.js`:
+   - `url`: Project URL
+   - `anonKey`: publishable/anon key
+
+   Key tersebut memang digunakan oleh browser. **Jangan pernah** memasukkan
+   `service_role` key di file ini atau di HTML; akses dibatasi oleh RLS.
+4. Di Supabase **Authentication → Providers → Email**, pastikan pendaftaran
+   email diaktifkan. Di **Authentication → URL Configuration**, set **Site URL** ke
+   domain Vercel production, misalnya `https://nama-project.vercel.app`.
+   Tambahkan domain itu juga ke daftar **Redirect URLs**.
+5. Siapkan akun guru satu per satu. Ini dilakukan admin di dashboard Supabase,
+   bukan lewat formulir daftar di website:
+
+   **A. Buat akun.** Buka **Authentication → Users → Add user**, lalu buat user
+   dengan email guru yang akan dipakai untuk login. Ikuti formulir Supabase
+   sampai user muncul di daftar **Users**. Catat alamat emailnya persis; email
+   ini harus sama dengan email yang nanti dimasukkan ke SQL.
+
+   **B. Atur peran guru.** Buka **SQL Editor → New query**. Salin SQL di bawah,
+   lalu ganti nilai contoh sebelum menekan **Run**:
+   - `guru@example.com`: email akun guru yang baru dibuat.
+   - `'a'`: slot guru yang belum dipakai (`a`, `b`, `c`, atau `d`). Gunakan
+     huruf kecil dan jangan hapus tanda petiknya.
+   - `'Bu Aisha'`: nama guru yang ingin ditampilkan di website.
+
+   Contoh ini untuk Bu Aisha, email `guru@example.com`, dan slot `a`:
+
+   ```sql
+   update public.profiles as p
+   set role = 'teacher',
+       teacher_slot = 'a',
+       display_name = 'Bu Aisha'
+   from auth.users as u
+   where u.id = p.id
+     and lower(u.email) = lower('guru@example.com');
+   ```
+
+   **C. Periksa hasilnya.** Klik **Run**. Pesan **Success** hanya berarti query
+   berhasil dijalankan; email yang keliru bisa membuatnya tidak mengubah akun
+   mana pun. Jalankan query pemeriksaan ini setelah mengganti email contoh:
+
+   ```sql
+   select p.display_name, p.role, p.teacher_slot
+   from public.profiles as p
+   join auth.users as u on u.id = p.id
+   where lower(u.email) = lower('guru@example.com');
+   ```
+
+   Hasilnya harus menampilkan nama guru, `teacher`, dan slot yang dipilih.
+   Jika hasilnya kosong, pastikan akun sudah muncul di **Authentication →
+   Users** dan email di query sama persis dengan email akun.
+
+   Slot `a`, `b`, `c`, dan `d` masing-masing hanya boleh dipakai satu akun guru.
+   Pada pilihan guru di website, slot contoh ditampilkan sebagai Bu Aisha,
+   Pak Arif, Bu Nisa, dan Pak Dimas. Sesuaikan nama yang ditampilkan dengan
+   guru sebenarnya; jangan gunakan slot yang sudah dipakai akun guru lain.
+   Pendaftaran publik di website hanya membuat akun siswa. Siswa dapat memilih
+   guru pendamping dari halaman Profil.
+6. Commit file ke GitHub dan tunggu Vercel deploy. Siswa mendaftar/masuk dengan
+   akun Supabase yang sama di setiap perangkat. Guru masuk dengan akun yang
+   dibuat admin, lalu buka **Explore BK → Rekap Minat & Bakat**.
+
+Akun demo lokal sebelumnya tidak otomatis menjadi akun Supabase. Pengguna perlu
+mendaftar/masuk kembali. Riwayat dan status kuis lama di `localStorage` juga
+tidak otomatis diimpor; status baru tercatat setelah siswa mengisi kuis lagi.
+Supabase menyinkronkan hanya rekap pengisian minat; fitur demo lain yang masih
+menggunakan `localStorage` tetap khusus browser.
