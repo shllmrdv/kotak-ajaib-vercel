@@ -1,4 +1,5 @@
 import json
+import hmac
 import os
 import urllib.error
 import urllib.request
@@ -36,6 +37,38 @@ def supabase_config():
 @app.get("/api/health")
 def health():
     return {"ready": bool(os.environ.get("GEMINI_API_KEY"))}
+
+
+@app.post("/api/verify-teacher-code")
+async def verify_teacher_code(request: Request):
+    configured_code = os.environ.get("TEACHER_ACCESS_CODE")
+    if not configured_code:
+        return JSONResponse(
+            status_code=503,
+            content={"error": "Kode akses guru belum dikonfigurasi di Vercel."},
+        )
+
+    raw_body = await request.body()
+    if not raw_body or len(raw_body) > 1024:
+        return JSONResponse(
+            status_code=400,
+            content={"error": "Kode akses tidak valid."},
+        )
+    try:
+        payload = json.loads(raw_body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return JSONResponse(
+            status_code=400,
+            content={"error": "Format kode akses tidak valid."},
+        )
+
+    code = payload.get("code") if isinstance(payload, dict) else None
+    if not isinstance(code, str) or not hmac.compare_digest(code, configured_code):
+        return JSONResponse(
+            status_code=403,
+            content={"error": "Kode akses guru salah."},
+        )
+    return {"verified": True}
 
 
 @app.post("/api/chat")

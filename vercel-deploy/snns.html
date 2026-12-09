@@ -89,7 +89,6 @@
 <section class="page" id="explore"><div class="center"><div class="tag">YOUR LITTLE UNIVERSE</div><h1 id="greeting">Hey, welcome back!</h1><p>Your space, your pace. Pick what you need ♡</p></div><div class="glass quote"><div class="tag">QUOTE OF THE DAY</div><h2 id="quoteText">Small steps still count.</h2><p id="quoteTranslation">Langkah kecil tetap berarti.</p></div><div class="grid" id="exploreCards"></div></section>
 <section class="page" id="profile"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">MY LITTLE PROFILE</div><h1 id="profileName"></h1><p id="profileRole"></p><p id="profileEmail"></p><p id="profileJoined"></p><div class="stats"><div class="stat"><strong id="statOne">0</strong><small id="labelOne">Stories</small></div><div class="stat"><strong id="statTwo">0</strong><small id="labelTwo">Moods</small></div><div class="stat"><strong id="statThree">—</strong><small id="labelThree">Latest</small></div></div><div id="studentSettings"><h2>My BK Counselor</h2><p>Pilih guru pendamping dari daftar nama contoh berikut. Nama dan profil dapat disesuaikan oleh pihak sekolah.</p><select id="studentTeacher"></select><p><button class="btn" onclick="saveAssignment()">Save My Counselor</button></p><p id="assignmentMessage"></p><details class="privacy-details"><summary>🔒 Bagaimana data mood-ku digunakan?</summary><p>Nama, pilihan mood, dan waktunya dapat dilihat guru BK pendamping yang terhubung. Isi Dear Diary, catatan pribadi, dan jawaban game tidak ditampilkan. Untuk penggunaan nyata, sekolah harus menyediakan persetujuan dan kebijakan privasi yang jelas.</p></details></div><div hidden="" id="teacherDashboard"><h2>Teacher's Corner</h2><p id="teacherIdentity"></p><div class="dashgrid"><div class="dash"><h2>Perkembangan Mood Siswa</h2><p>Riwayat mood berdasarkan guru pendamping.</p><div id="teacherMoodList"></div></div><div class="dash" hidden><h2>Consultation Inbox</h2><p>Permintaan konsultasi untuk akun guru ini.</p><div id="teacherInbox"></div></div></div><p><button class="btn" onclick="show('meeting')">Manage Counselor Profile →</button></p></div></div></section>
 <section class="page" id="stories"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">YOUR QUIET LITTLE CORNER</div><h1>Dear Diary...</h1><p>Ambil waktu untuk dirimu. Pilih suasana alam yang paling nyaman, lalu mulai menulis.</p><div class="audio-box nature-studio"><div class="tag">NATURE SOUNDS ONLY</div><h2>Sound of Nature</h2><p>Empat suasana favorit untuk journaling: gerimis lembut, burung pagi, malam berbintang, dan kolam senja.</p><div class="nature-choices nature-four" id="natureChoices"></div><div class="row"><button class="btn" onclick="startNature()">Putar Suasana</button><button class="btn secondary" onclick="stopSound()">Berhenti</button><strong id="soundStatus">Belum ada suara diputar</strong></div><label for="soundVolume">Volume lembut</label><input id="soundVolume" max="100" min="0" oninput="changeVolume()" type="range" value="18"/><p class="hint">Audio bawaan dibuat dari sintesis suara browser, bukan rekaman alam asli. Suara burung, jangkrik, dan katak disimulasikan. Untuk suara alam yang benar-benar realistis, kamu bisa memasukkan rekaman milikmu sendiri di bawah.</p><label for="ownAudio">Punya rekaman alam MP3/WAV sendiri?</label><input accept="audio/*" id="ownAudio" onchange="loadOwnAudio()" type="file"/><audio controls="" hidden="" id="uploadedAudio" loop="" style="width:100%;margin-top:12px"></audio><p class="hint">Satu sesi suara bawaan berlangsung hingga 60 menit selama halaman terbuka. Unggahan audio hanya diputar di perangkat ini.</p></div><form id="storyForm" class="journal-paper"><label for="storyTitle">Judul cerita</label><input id="storyTitle" maxlength="120" placeholder="A little piece of today..."/><label for="storyText">Dear Diary, today...</label><textarea id="storyText" maxlength="10000" placeholder="Dear Diary... tulis apa pun yang ingin kamu ceritakan hari ini ♡" required="" rows="8"></textarea><p><button class="btn">Save My Story</button></p></form><p id="storyMessage"></p><h2>My Story Archive</h2><div id="storyList"></div><div class="notice">Isi jurnal tidak tampil dalam dashboard guru BK. Prototype ini hanya untuk data fiktif dan tidak aman untuk cerita pribadi siswa sungguhan.</div></div></section>
-<section class="page" id="moods"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">TRACK YOUR VIBES</div><h1>Mood Check!</h1><p>Nggak ada mood yang salah. Tap emoji sesuai perasaanmu ♡</p><div class="moods" id="moodChoices"></div><label>Catatan tambahan (opsional)</label><textarea id="moodNote"></textarea><p><button class="btn" onclick="saveMood()">Save Mood</button></p><p id="moodMessage"></p><h2>My Mood Journey</h2><div id="moodHistory"></div></div></section>
 <section class="page" id="meeting"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">SOMETIMES TALKING HELPS</div><h1>Talk It Out</h1><p>A little talk can be a good start.</p><div hidden="" id="teacherEditor"><p id="teacherSlotInfo"></p><label>👩‍🏫 Nama guru BK (boleh diperbarui guru)</label><input id="teacherName"/><label>WhatsApp diawali 62 (opsional)</label><input id="teacherPhone" placeholder="6281234567890"/><label>Pesan perkenalan</label><textarea id="teacherBio"></textarea><label>Foto profil (maks 300 KB)</label><input accept="image/png,image/jpeg,image/webp" id="teacherPhoto" type="file"/><p><button class="btn" onclick="saveTeacher()">Save Counselor Profile</button></p><p id="teacherMessage"></p></div><div id="studentMeeting"><h2>Meet Your Counselor</h2><div id="teacherDirectory"></div><h2>Request Consultation</h2><label>Pilih guru</label><select id="requestTeacher"></select><label>Topik</label><select id="requestTopic"><option>Pribadi dan emosi</option><option>Belajar</option><option>Pertemanan</option><option>Karier</option><option>Belum tahu</option></select><div class="schedule-card"><div class="tag">PILIH WAKTU YANG NYAMAN</div><h3>Let us find a day to talk 📅</h3><p>Tanggal dan jam yang kamu ajukan masih perlu dikonfirmasi oleh guru BK.</p><div class="schedule-grid"><div><label for="requestDate">Tanggal konsultasi</label><input type="date" id="requestDate" onchange="updateConsultDay()" required></div><div><label for="requestTime">Pilihan waktu</label><select id="requestTime"><option value="09:00">09.00</option><option value="10:00">10.00</option><option value="11:00">11.00</option><option value="13:00">13.00</option><option value="14:00">14.00</option><option value="15:00">15.00</option></select></div></div><p id="requestDayPreview" class="schedule-day">Pilih tanggal untuk melihat harinya ✨</p></div><label>Pesan singkat (opsional)</label><textarea id="requestText"></textarea><p><button class="btn" onclick="sendRequest()">Send Request</button></p><p id="requestMessage"></p></div></div></section>
 <section class="page" id="calm"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">PAUSE, BREATHE, RESET</div><h1>Recharge Zone</h1><p>Six little exercises to support your day.</p><div class="tabs" id="exerciseTabs"></div><div class="entry" id="exercisePanel"></div><p id="exerciseMessage" role="status" aria-live="polite"></p><div id="exerciseHistory" hidden></div></div></section>
 <section class="page" id="library"><button class="btn secondary" onclick="backHome()">← Kembali</button><div class="glass panel"><div class="tag">ONE SPACE, 50 PRACTICAL IDEAS ✦</div><h1>🧠 Brain Snacks</h1><p class="lead">Satu tempat untuk 50 topik kehidupan siswa: belajar, fokus, emosi, pertemanan, kebiasaan, dan perencanaan diri. Tidak perlu masuk ke submenu lain. Pilih topik untuk melihat penjelasan, contoh sehari-hari, langkah yang bisa dicoba, serta kapan sebaiknya meminta bantuan.</p><div class="notice">🌱 <strong>Belajar pelan-pelan itu boleh.</strong> Kamu tidak harus mencoba semua tips sekaligus. Pilih satu yang paling sesuai dengan keadaanmu hari ini.</div><label for="quickSearch">🔎 Cari topik yang ingin dipelajari</label><input id="quickSearch" oninput="renderQuick()" placeholder="Contoh: takut presentasi, fokus, teman, tugas..."/><div class="filters" id="quickFilters"></div><p id="brainFiftyCount" class="teacher-small"></p><div class="listgrid" id="quickGrid"></div><div id="quickDetail" aria-live="polite"></div><div hidden aria-hidden="true" id="brainLegacy"><button id="brainSelfTab"></button><button id="brainQuickTab"></button><div id="brainSelfPanel"><input id="selfSearch"/><div id="selfFilters"></div><p id="selfCount"></p><div id="selfGrid"></div><div id="selfDetail"></div></div><div id="brainQuickPanel"></div></div></div></section>
@@ -130,7 +129,7 @@ function key(s){return 'ka_v7_'+s+'_'+current.id}
 function fmt(d){return new Date(d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'})+' WIB'}
 function accounts(){return read('ka_v7_accounts')}
 function teacherProfiles(){return read('ka_v7_teachers')}
-const teacherSlots=[{id:'a',name:'Bu Aisha (contoh)'},{id:'b',name:'Pak Arif (contoh)'},{id:'c',name:'Bu Nisa (contoh)'},{id:'d',name:'Pak Dimas (contoh)'}];
+const teacherSlots=[{id:'a',name:'Bu Aisyah',className:'Kelas XI'},{id:'b',name:'Bu Rizka',className:'Kelas X'},{id:'c',name:'Bu Layla',className:'Kelas XII'}];
 function teacherName(slot){return teacherProfiles().find(t=>t.slot===slot)?.name||teacherSlots.find(t=>t.id===slot)?.name||'Guru BK'}
 function show(page){
  if(!current&&!['home','auth'].includes(page))page='auth';
@@ -187,7 +186,7 @@ function moodFace(m){
  return '<span class="native-mood-emoji" aria-hidden="true">'+(emoji[m]||'🙂')+'</span>';
 }
 function makeMoods(target,fn){moods.forEach(([m,e])=>{const b=document.createElement('button');b.className='choice';b.type='button';const face=document.createElement('span');face.innerHTML=moodFace(m);const text=document.createElement('b');text.textContent=m;b.append(face,text);b.onclick=()=>{$(target).querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');fn(m)};$(target).append(b)})}
-makeMoods('checkinChoices',m=>checkMood=m);makeMoods('moodChoices',m=>pageMood=m);
+makeMoods('checkinChoices',m=>checkMood=m);
 function prepareCheckin(){checkMood='';$('checkinNote').value='';$('checkinMessage').textContent='';$('checkinChoices').querySelectorAll('button').forEach(x=>x.classList.remove('selected'));show('checkin')}
 function storeMood(m,note,checkin){const all=read(key('moods'));all.push({mood:m,note,checkin,created:new Date().toISOString()});return save(key('moods'),all)}
 function finishCheckin(){if(!checkMood){$('checkinMessage').textContent='Pilih mood dulu, ya.';return}if(!storeMood(checkMood,$('checkinNote').value.trim(),true))return;checked=true;sessionStorage.setItem('ka_v7_checked_'+current.id,'1');show('explore')}
@@ -350,7 +349,7 @@ filters('quickFilters',[...new Set(content.bk.map(x=>x.cat))],v=>{quickCategory=
 const tips=[['Belajar','Mulai Dua Menit','Mulai belajar selama dua menit untuk mengurangi rasa berat memulai.'],['Belajar','Active Recall','Tutup buku dan jawab pertanyaan tanpa melihat catatan.'],['Belajar','Belajar Bertahap','Bagi materi panjang menjadi subtopik singkat.'],['Belajar','Ajarkan Ulang','Jelaskan materi dengan kalimatmu sendiri.'],['Belajar','Latihan Soal','Gunakan soal untuk mengecek pemahaman.'],['Belajar','Ulang Berkala','Tinjau materi pada hari yang berbeda.'],['Belajar','Ringkas Materi','Catat ide utama, bukan menyalin semua halaman.'],['Belajar','Buku Kesalahan','Catat salah soal dan alasan koreksinya.'],['Waktu','Tiga Prioritas','Pilih tiga tugas terpenting hari ini.'],['Waktu','Time Block','Tentukan waktu untuk tugas dan istirahat.'],['Waktu','Pecah Tugas','Jadikan proyek besar beberapa langkah kecil.'],['Waktu','Siapkan Malam','Susun tas dan jadwal sebelum tidur.'],['Waktu','Kalender Tugas','Catat tenggat agar tidak lupa.'],['Waktu','Waktu Cadangan','Sisihkan ruang untuk kejadian tak terduga.'],['Waktu','Mulai yang Penting','Dahulukan tugas dengan tenggat dekat.'],['Waktu','Review Sore','Tinjau progres lima menit.'],['Fokus','HP Menjauh','Letakkan HP di luar jangkauan.'],['Fokus','Satu Tab','Tutup halaman digital yang tak relevan.'],['Fokus','Focus Timer','Coba fokus 15 hingga 25 menit.'],['Fokus','Meja Rapi','Singkirkan gangguan visual.'],['Fokus','Tempat Tenang','Cari lingkungan belajar nyaman.'],['Fokus','Satu Tugas','Hindari berpindah tugas terus-menerus.'],['Fokus','Catat Distraksi','Tulis ide lain untuk ditinjau nanti.'],['Fokus','Jeda Bergerak','Bergerak ringan saat istirahat.'],['Self Care','Air Minum','Sediakan air saat belajar.'],['Self Care','Tidur Teratur','Coba jadwal tidur konsisten.'],['Self Care','Peregangan','Lakukan peregangan setelah duduk lama.'],['Self Care','Nama Emosi','Beri nama perasaan yang muncul.'],['Self Care','Tunda Balasan','Ambil jeda ketika sedang marah.'],['Self Care','Tiga Hal Baik','Catat tiga pengalaman baik hari ini.'],['Self Care','Self Talk','Gunakan kalimat realistis pada diri.'],['Self Care','Minta Dukungan','Hubungi orang tepercaya bila perlu.'],['Sosial & Karier','Dengar Dulu','Biarkan teman selesai bercerita.'],['Sosial & Karier','Jaga Batasan','Belajar berkata tidak secara sopan.'],['Sosial & Karier','Kurangi Perbandingan','Fokus pada progres sendiri.'],['Sosial & Karier','Bicara Jelas','Gunakan kalimat Aku merasa....'],['Sosial & Karier','Eksplorasi Minat','Catat hal yang membuat penasaran.'],['Sosial & Karier','Tanya Alumni','Cari tahu pengalaman belajar atau kerja.'],['Sosial & Karier','Proyek Kecil','Coba kegiatan untuk melatih kemampuan.'],['Sosial & Karier','Siapkan Plan B','Punya alternatif itu wajar.']].map(x=>({cat:x[0],title:x[1],info:x[2]}));
 filters('tipsFilters',[...new Set(tips.map(x=>x.cat))],x=>{tipsCategory=x;renderTips()});
 function renderTips(){const host=$('tipsGrid');host.replaceChildren();$('tipsFilters').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.textContent===tipsCategory));const q=$('tipsSearch').value.toLowerCase(),result=tips.filter(x=>(tipsCategory==='Semua'||x.cat===tipsCategory)&&[x.cat,x.title,x.info].join(' ').toLowerCase().includes(q));result.forEach((x,i)=>{const box=document.createElement('div');box.className='topic-card '+['pink','blue','lav','yellow'][i%4];const small=document.createElement('small');small.textContent=x.cat;const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.info;box.append(small,h,p);host.append(box)});$('tipsCount').textContent=result.length+' dari 40 tips'}
-const cards=[['Dear Diary...','stories','book-heart','Journaling ditemani suara hujan, burung, sungai, dan malam.','pink'],['Mood Check!','moods','♡','Track your feelings and mood journey.','blue'],['Talk It Out','meeting','messages-square','Hubungi guru BK pilihanmu.','lav'],['Recharge Zone','calm','sparkles','Enam aktivitas recharge.','yellow'],['Brain Snacks','library','brain','50 topik praktis untuk keseharian siswa dalam satu tempat.','blue'],['TemanMU','friend','♡','Chat reflektif sebelum bicara ke guru.','pink'],['BK Universe','lessons','globe','60 materi BK dengan pembahasan mendalam.','blue']];
+const cards=[['Dear Diary...','stories','book-heart','Journaling ditemani suara hujan, burung, sungai, dan malam.','pink'],['Talk It Out','meeting','messages-square','Hubungi guru BK pilihanmu.','lav'],['Recharge Zone','calm','sparkles','Enam aktivitas recharge.','yellow'],['Brain Snacks','library','brain','50 topik praktis untuk keseharian siswa dalam satu tempat.','blue'],['TemanMU','friend','♡','Chat reflektif sebelum bicara ke guru.','pink'],['BK Universe','lessons','globe','60 materi BK dengan pembahasan mendalam.','blue']];
 cards.forEach(([title,page,icon,desc,color])=>{const b=document.createElement('button');b.className='tile '+color;const i=document.createElement('div');i.className='icon';i.append(vectorIcon(icon,32));const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.textContent=desc;b.append(i,h,p);b.onclick=()=>show(page);$('exploreCards').append(b)});
 const quotes=[['Your story is still being written.','Perjalananmu masih berlanjut.'],['Small steps still count.','Langkah kecil tetap berarti.'],['You can begin again.','Kamu boleh memulai lagi.'],['Rest is part of growth.','Beristirahat juga bagian dari bertumbuh.']];
 function nextQuote(){quoteIndex=(quoteIndex+1)%quotes.length;$('quoteText').textContent='“'+quotes[quoteIndex][0]+'”';$('quoteTranslation').textContent=quotes[quoteIndex][1]}
@@ -1064,8 +1063,8 @@ function friendExtract(text){
    document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page));
    $('navExplore').hidden=false;$('navProfile').hidden=false;$('navLogout').hidden=false;
    $('navExplore').textContent='Explore BK';
-   if(page==='teacherExplore')$('teacherWelcome').textContent='Halo, '+current.name+'! ♡';
-   if(page==='teacherConsult')renderTeacherConsult();
+   if(page==='teacherExplore')$('teacherWelcome').textContent='Halo, '+teacherName(current.slot)+'! ♡';
+   if(page==='teacherConsult')window.renderTeacherConsult?.();
    if(page==='teacherStudents')renderTeacherStudents();
    if(page==='teacherInterests')renderTeacherInterestStatus();
    window.scrollTo(0,0);return;
@@ -1262,6 +1261,349 @@ function friendExtract(text){
   filterHost.replaceChildren();categories.forEach(cat=>{const b=document.createElement('button');b.type='button';b.className='chip'+(cat===active?' selected':'');b.textContent=cat==='Semua'?'✨ Semua':(catMap[cat]||'📌')+' '+cat;b.onclick=()=>{active=cat;filterHost.querySelectorAll('button').forEach(btn=>btn.classList.toggle('selected',btn===b));renderQuick()};filterHost.append(b)});
   // Old init may run ahead of this script; these overrides become authoritative after initialization.
   renderQuick();
+})();
+</script>
+<script>
+/* Counselor profiles, automatic schedules, and the teacher access-code gate. */
+(function(){
+ 'use strict';
+ const counselorSlots=[
+  {id:'a',name:'Bu Aisyah',className:'Kelas XI'},
+  {id:'b',name:'Bu Rizka',className:'Kelas X'},
+  {id:'c',name:'Bu Layla',className:'Kelas XII'}
+ ];
+ teacherSlots.splice(0,teacherSlots.length,...counselorSlots);
+ teacherName=function(slot){return counselorSlots.find(teacher=>teacher.id===slot)?.name||'Guru BK'};
+ const weekdaySlots={
+  a:{1:['07:30','08:15'],2:['07:30','08:15'],3:['07:30','08:15'],4:['09:00','09:45']},
+  b:{1:['09:00','09:45'],2:['09:00','09:45'],3:['09:00','09:45'],4:['10:30','11:15']},
+  c:{1:['10:30','11:15'],2:['10:30','11:15'],3:['10:30','11:15'],4:['13:00','13:45']}
+ };
+ let loginRole='student',selectedTeacherSlot='a',teacherSelectionMade=false;
+ const teacherGateKey=id=>'ka_v7_teacher_gate_'+id;
+ const loginStyle=document.createElement('style');
+ loginStyle.textContent='.teacher-login-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.teacher-login-option{margin:0;min-height:44px}.teacher-login-option.selected{background:#7454a5;color:#fff;border-color:#7454a5}.teacher-login-picker{margin-bottom:14px}@media(max-width:520px){.teacher-login-options{grid-template-columns:1fr 1fr}}';
+ document.head.append(loginStyle);
+ const form=$('authForm');
+ const rolePicker=document.createElement('div');
+ rolePicker.className='teacher-login-picker';
+ rolePicker.innerHTML='<label>Pilih jenis akun</label><div class="teacher-login-options"></div>';
+ const options=rolePicker.querySelector('.teacher-login-options');
+ const roleButtons=[{id:'student',name:'Siswa'},...counselorSlots.map(t=>({id:t.id,name:t.name}))];
+ roleButtons.forEach((role,index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='btn secondary teacher-login-option'+(index===0?' selected':'');
+  button.textContent=role.name;
+  button.setAttribute('aria-pressed',String(index===0));
+  button.onclick=()=>{
+   loginRole=role.id==='student'?'student':'teacher';
+   if(role.id!=='student'){
+    selectedTeacherSlot=role.id;
+    teacherSelectionMade=true;
+    teacherIdentity.textContent=counselorSlots.find(teacher=>teacher.id===role.id).name+' — '+counselorSlots.find(teacher=>teacher.id===role.id).className;
+   }
+   roleButtons.forEach((entry,i)=>{
+    options.children[i].classList.toggle('selected',entry.id===role.id);
+    options.children[i].setAttribute('aria-pressed',String(entry.id===role.id));
+   });
+   teacherFields.hidden=loginRole!=='teacher';
+   $('authToggle').hidden=loginRole==='teacher';
+   if(loginRole==='teacher'&&registerMode)toggleAuth();
+   accessCode.required=loginRole==='teacher';
+   $('authMessage').textContent='';
+  };
+  options.append(button);
+ });
+ form.insertBefore(rolePicker,form.firstChild);
+ const teacherFields=document.createElement('div');
+ teacherFields.hidden=true;
+ const teacherLabel=document.createElement('label');
+ teacherLabel.textContent='Profil yang dipilih';
+ const teacherIdentity=document.createElement('p');
+ teacherIdentity.className='teacher-small';
+ teacherIdentity.textContent='Pilih profil Guru BK di atas.';
+ const codeLabel=document.createElement('label');
+ codeLabel.textContent='Kode akses Guru BK';
+ const accessCode=document.createElement('input');
+ accessCode.type='password';
+ accessCode.autocomplete='off';
+ accessCode.maxLength=100;
+ accessCode.setAttribute('aria-label','Kode akses Guru BK');
+ teacherFields.append(teacherLabel,teacherIdentity,codeLabel,accessCode);
+ const submitRow=$('authSubmit').closest('p');
+ form.insertBefore(teacherFields,submitRow);
+
+ async function verifyAccessCode(code){
+  let response;
+  try{
+   response=await fetch('/api/verify-teacher-code',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({code})
+   });
+  }catch(error){
+   throw new Error('Server kode akses tidak dapat dihubungi. Jalankan server website atau periksa deployment.');
+  }
+  let result={};
+  try{result=await response.json()}catch{}
+  if(!response.ok)throw new Error(result.error||'Kode akses guru tidak dapat diverifikasi.');
+  if(result.verified!==true)throw new Error('Kode akses guru belum terverifikasi.');
+ }
+
+ const activateBeforeGate=activateSupabaseUser;
+ activateSupabaseUser=async function(user){
+  const {data:profile,error}=await supabaseClient.from('profiles')
+   .select('role,teacher_slot')
+   .eq('id',user.id)
+   .single();
+  if(error||!profile)throw new Error('Tidak dapat memeriksa profil akun. '+(error?.message||''));
+  const gateKey=teacherGateKey(user.id);
+  const alreadyVerified=sessionStorage.getItem(gateKey)==='1';
+  try{
+   if(profile.role==='teacher'&&!alreadyVerified){
+    if(loginRole!=='teacher')throw new Error('Pilih profil Guru BK yang sesuai sebelum masuk.');
+    if(teacherSelectionMade&&selectedTeacherSlot!==profile.teacher_slot)
+     throw new Error('Akun ini bukan milik '+teacherName(selectedTeacherSlot)+'. Pilih profil guru yang sesuai.');
+    let code=accessCode.value;
+    if(!code&&user.id){
+     code=window.prompt('Masukkan kode akses Guru BK untuk melanjutkan:')||'';
+    }
+    if(!code)throw new Error('Kode akses Guru BK wajib diisi.');
+    await verifyAccessCode(code);
+    sessionStorage.setItem(gateKey,'1');
+   }else if(profile.role==='student'&&loginRole==='teacher'&&!alreadyVerified){
+    throw new Error('Profil ini bukan akun Guru BK. Pilih login Siswa.');
+   }
+  }catch(error){
+   if(profile.role==='teacher'){
+    sessionStorage.removeItem(gateKey);
+    await supabaseClient.auth.signOut();
+    setTimeout(()=>show('auth'),0);
+   }
+   throw error;
+  }
+  accessCode.value='';
+  await activateBeforeGate(user);
+  if(current?.role==='teacher')show('teacherConsult');
+ };
+
+ const previousShow=show;
+ show=function(page){
+  if(page==='moods'){
+   page=current?.role==='teacher'?'teacherConsult':'explore';
+  }
+  previousShow(page);
+ };
+ document.getElementById('moods')?.remove();
+ document.querySelectorAll('#exploreCards .tile').forEach(tile=>{
+  if(tile.querySelector('h2')?.textContent.trim()==='Mood Check!')tile.remove();
+ });
+ $('navExplore').textContent='Jadwal BK';
+ $('navExplore').setAttribute('onclick',"show(current?.role==='teacher'?'teacherConsult':'explore')");
+ const previousStart=start;
+ start=function(){
+  if(current?.role==='teacher')show('teacherConsult');
+  else previousStart();
+ };
+
+ const oldLogout=logout;
+ logout=async function(){
+  if(current?.authId)sessionStorage.removeItem(teacherGateKey(current.authId));
+  return oldLogout();
+ };
+
+ const previousRenderMeeting=renderMeeting;
+ renderMeeting=function(){
+  previousRenderMeeting();
+  if(current?.role==='teacher')$('teacherName').readOnly=true;
+  if(current?.role!=='student')return;
+  const directory=$('teacherDirectory');
+  directory.querySelectorAll('.teacher-card').forEach((card,index)=>{
+   const teacher=counselorSlots[index];
+   if(!teacher)return;
+   const info=document.createElement('p');
+   info.textContent=teacher.className+' · '+(teacher.id==='a'?'Senin–Rabu 07.30–09.00, Kamis 09.00–10.30':teacher.id==='b'?'Senin–Rabu 09.00–10.30, Kamis 10.30–12.00':'Senin–Rabu 10.30–12.00, Kamis 13.00–14.30');
+   const body=card.querySelector('div');
+   if(body?.querySelector('p'))body.querySelector('p').textContent=teacher.className;
+   body?.append(info);
+  });
+  $('requestDate').onchange=updateConsultDay;
+  $('requestTeacher').onchange=updateConsultDay;
+  let scheduleText=$('meeting').querySelector('.schedule-card p');
+  if(scheduleText)scheduleText.textContent='Pilih slot 45 menit yang tersedia. Jadwal langsung masuk ke dashboard guru BK.';
+  $('requestTime').replaceChildren(new Option('Pilih tanggal dan guru dahulu',''));
+  void updateConsultDay();
+  void renderStudentAppointments();
+ };
+
+ async function updateConsultDay(){
+  const date=$('requestDate').value,slot=$('requestTeacher').value,select=$('requestTime');
+  select.replaceChildren();
+  if(!date||!slot){
+   select.append(new Option('Pilih tanggal dan guru dahulu',''));
+   $('requestDayPreview').textContent='Pilih tanggal untuk melihat slot yang tersedia ✨';
+   return;
+  }
+  const day=new Date(date+'T12:00:00').getDay();
+  const weekdayNames=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const dateText=new Date(date+'T12:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('requestDayPreview').textContent=weekdayNames[day]+' · '+dateText;
+  select.append(new Option('Memeriksa slot...',''));
+  if(!weekdaySlots[slot]?.[day]){
+   select.replaceChildren(new Option('Tidak ada jadwal pada hari ini',''));
+   return;
+  }
+  try{
+   const {data,error}=await supabaseClient.rpc('get_available_counseling_slots',{
+    p_teacher_slot:slot,
+    p_appointment_date:date
+   });
+   if(error)throw error;
+   const slots=(data||[]).map(row=>row.start_time);
+   select.replaceChildren();
+   if(!slots.length){select.append(new Option('Semua slot sudah terisi',''));return}
+   slots.forEach(time=>select.append(new Option(time+'–'+addMinutes(time,45),time)));
+  }catch(error){
+   select.replaceChildren(new Option('Gagal memuat jadwal',''));
+   $('requestMessage').textContent='Gagal memuat slot: '+(error.message||'periksa schema Supabase.');
+  }
+ }
+ function addMinutes(time,minutes){
+  const [hours,mins]=time.split(':').map(Number),total=hours*60+mins+minutes;
+  return String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');
+ }
+ window.updateConsultDay=updateConsultDay;
+
+ sendRequest=async function(){
+  if(current?.role!=='student')return;
+  const slot=$('requestTeacher').value,date=$('requestDate').value,time=$('requestTime').value;
+  if(!date||!time){$('requestMessage').textContent='Pilih tanggal dan slot yang masih tersedia.';return}
+  $('requestMessage').textContent='Menyimpan jadwal...';
+  try{
+   const {error}=await supabaseClient.rpc('book_counseling_appointment',{
+    p_teacher_slot:slot,
+    p_appointment_date:date,
+    p_start_time:time,
+    p_topic:$('requestTopic').value,
+    p_note:$('requestText').value.trim()
+   });
+   if(error)throw error;
+   $('requestMessage').textContent='Jadwal berhasil dibuat untuk '+teacherName(slot)+' pada '+date+' pukul '+time+'. Guru BK dapat langsung melihatnya di dashboard.';
+   $('requestText').value='';
+   await updateConsultDay();
+   await renderStudentAppointments();
+  }catch(error){
+   $('requestMessage').textContent='Jadwal belum tersimpan: '+(error.message||'periksa koneksi Supabase.');
+   await updateConsultDay();
+  }
+ };
+
+ function formatAppointmentDate(value){
+  return new Date(value+'T12:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ }
+ function appointmentTime(value){return String(value||'').slice(0,5)}
+ async function renderStudentAppointments(){
+  const meeting=$('studentMeeting');
+  let host=$('studentAppointmentList');
+  if(!host){host=document.createElement('div');host.id='studentAppointmentList';meeting.append(host)}
+  host.replaceChildren();
+  host.append(Object.assign(document.createElement('p'),{textContent:'Memuat jadwal konsultasimu...'}));
+  try{
+   const {data,error}=await supabaseClient.from('counseling_appointments')
+    .select('id,teacher_slot,appointment_date,start_time,topic,status')
+    .eq('student_id',current.authId)
+    .order('appointment_date',{ascending:false})
+    .order('start_time',{ascending:false});
+   if(error)throw error;
+   host.replaceChildren();
+   const heading=document.createElement('h2');heading.textContent='Jadwal Konseling Saya';host.append(heading);
+   if(!data?.length){host.append(Object.assign(document.createElement('p'),{textContent:'Belum ada jadwal konseling.'}));return}
+   data.forEach(item=>{
+    const box=document.createElement('article');box.className='teacher-record';
+    const h=document.createElement('h3');h.textContent=teacherName(item.teacher_slot)+' · '+item.topic;
+    const p=document.createElement('p');p.textContent=formatAppointmentDate(item.appointment_date)+' · '+appointmentTime(item.start_time)+' WIB';
+    const status=document.createElement('p');status.textContent=item.status==='completed'?'Selesai':item.status==='cancelled'?'Dibatalkan':'Terjadwal';
+    box.append(h,p,status);host.append(box);
+   });
+  }catch(error){
+   host.replaceChildren();
+   const msg=document.createElement('p');msg.textContent='Gagal memuat jadwal: '+(error.message||'pastikan schema jadwal Supabase sudah dipasang.');host.append(msg);
+  }
+ }
+
+ renderTeacherConsult=async function(){
+  if(current?.role!=='teacher')return;
+  $('teacherWelcome').textContent='Halo, '+teacherName(current.slot)+'! ♡';
+  $('teacherConsult').querySelector('h1').textContent='Jadwal Guru BK';
+  const labels=$('teacherConsult').querySelectorAll('.teacher-metric small');
+  if(labels[0])labels[0].textContent='Siswa terjadwal';
+  if(labels[1])labels[1].textContent='Jadwal aktif';
+  if(labels[2])labels[2].textContent='Jadwal selesai';
+  $('teacherConsult').querySelector('h2').textContent='Jadwal Konseling Otomatis';
+  const host=$('teacherRequestManager');
+  host.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Memuat jadwal siswa...'}));
+  try{
+   const {data:appointments,error}=await supabaseClient.from('counseling_appointments')
+    .select('id,student_id,appointment_date,start_time,topic,note,status')
+    .eq('teacher_slot',current.slot)
+    .order('appointment_date',{ascending:true})
+    .order('start_time',{ascending:true});
+   if(error)throw error;
+   const ids=[...new Set((appointments||[]).map(a=>a.student_id))];
+   let profiles=[];
+   if(ids.length){
+    const {data,error:profileError}=await supabaseClient.from('profiles').select('id,display_name').in('id',ids);
+    if(profileError)throw profileError;
+    profiles= data||[];
+   }
+   const names=new Map(profiles.map(profile=>[profile.id,profile.display_name]));
+   const active=(appointments||[]).filter(a=>a.status==='scheduled');
+   const completed=(appointments||[]).filter(a=>a.status==='completed');
+   const today=new Date().toISOString().slice(0,10);
+   $('tCountStudents').textContent=ids.length;
+   $('tCountPending').textContent=active.filter(a=>a.appointment_date>=today).length;
+   $('tCountScheduled').textContent=completed.length;
+   host.replaceChildren();
+   if(!appointments?.length)host.append(Object.assign(document.createElement('p'),{textContent:'Belum ada siswa yang memilih jadwal konsultasi.'}));
+   (appointments||[]).forEach(item=>{
+    const card=document.createElement('article');card.className='teacher-record';
+    const title=document.createElement('h3');title.textContent=(names.get(item.student_id)||'Siswa')+' · '+item.topic;
+    const time=document.createElement('p');time.textContent=formatAppointmentDate(item.appointment_date)+' · '+appointmentTime(item.start_time)+' WIB';
+    const state=document.createElement('p');state.textContent=item.status==='completed'?'Selesai':item.status==='cancelled'?'Dibatalkan':'Terjadwal';
+    card.append(title,time,state);
+    if(item.note){const note=document.createElement('p');note.textContent='Pesan siswa: '+item.note;card.append(note)}
+    if(item.status==='scheduled'){
+     const action=document.createElement('button');action.type='button';action.className='btn secondary';action.textContent='Tandai selesai';
+     action.onclick=async()=>{
+      action.disabled=true;
+      const {error:updateError}=await supabaseClient.from('counseling_appointments').update({status:'completed'}).eq('id',item.id).eq('teacher_slot',current.slot);
+      if(updateError){action.disabled=false;alert('Gagal memperbarui jadwal: '+updateError.message);return}
+      await renderTeacherConsult();
+     };
+     card.append(action);
+    }
+    host.append(card);
+   });
+   $('teacherConfirmedList').replaceChildren();
+   const upcoming=active.filter(a=>a.appointment_date>=today);
+   if(!upcoming.length)$('teacherConfirmedList').append(Object.assign(document.createElement('p'),{textContent:'Tidak ada jadwal mendatang.'}));
+   upcoming.forEach(item=>{
+    const card=document.createElement('article');card.className='teacher-record';
+    const line=document.createElement('strong');line.textContent=(names.get(item.student_id)||'Siswa')+' — '+formatAppointmentDate(item.appointment_date)+' · '+appointmentTime(item.start_time);
+    card.append(line);$('teacherConfirmedList').append(card);
+   });
+  }catch(error){
+   host.replaceChildren();
+   const message=document.createElement('p');message.textContent='Gagal memuat jadwal: '+(error.message||'pastikan schema Supabase terbaru sudah dipasang.');host.append(message);
+  }
+ };
+ window.renderTeacherConsult=renderTeacherConsult;
+
+ const exploreButton=document.querySelector('#teacherExplore .teacher-tile');
+ if(exploreButton)exploreButton.querySelector('h2').textContent='Jadwal Konseling';
+ const demoPill=document.querySelector('#teacherExplore .teacher-pill');
+ if(demoPill)demoPill.remove();
 })();
 </script>
 </body>

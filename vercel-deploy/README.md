@@ -60,7 +60,7 @@ Gunakan pilihan berikut sebelum deploy:
 
 Lalu klik **Deploy** dan tunggu sampai status deployment **Ready**.
 
-## 5. Tambahkan API key sebagai Environment Variable
+## 5. Tambahkan Environment Variables
 
 Jika belum menambahkannya saat import:
 
@@ -72,10 +72,22 @@ Jika belum menambahkannya saat import:
    - **Environments**: pilih **Production**. Pilih juga **Preview** jika ingin
      deployment preview dapat memakai AI.
    - **Type**: pilih **Secret/Sensitive** jika pilihan tersebut ditampilkan.
-4. Klik **Save**.
-5. Variable baru tidak mengubah deployment yang sudah berjalan. Buka
+4. Tambahkan variable kedua:
+   - **Key/Name**: `TEACHER_ACCESS_CODE`
+   - **Value**: kode akses khusus guru BK yang ditetapkan sekolah. Gunakan
+     kode awal yang diminta untuk prototipe, tetapi ganti dengan kode rahasia
+     yang tidak dibagikan jika deployment digunakan sungguhan.
+   - **Environments**: pilih **Production** (dan **Preview** bila diperlukan).
+   - **Type**: pilih **Secret/Sensitive** jika tersedia. Jangan simpan kodenya
+     di HTML, file konfigurasi browser, atau repository.
+5. Klik **Save**.
+6. Variable baru tidak mengubah deployment yang sudah berjalan. Buka
    **Deployments**, pilih deployment terbaru, lalu klik **Redeploy** dan
    konfirmasi. Tunggu sampai statusnya **Ready**.
+
+Saat server lokal dijalankan melalui `START_WEBSITE.bat`, terminal meminta
+kode akses guru secara tersembunyi bila `TEACHER_ACCESS_CODE` belum diatur.
+Masukkan kode yang ditetapkan sekolah.
 
 Tidak perlu menambahkan `GEMINI_MODEL` untuk penggunaan biasa. Backend memakai
 default `gemini-3.5-flash-lite`; jika ingin menggantinya, tambahkan variable
@@ -108,6 +120,8 @@ redeploy.
 ## Keamanan dan biaya
 
 - Jangan menaruh API key Gemini di `snns.html`, `app.py`, atau repository GitHub.
+- `TEACHER_ACCESS_CODE` harus disetel sebagai environment variable server. Kode
+  akses bersama adalah lapisan tambahan, bukan pengganti password akun guru.
 - `supabase-config.js` berisi Project URL dan publishable/anon key yang memang
   digunakan browser. Jangan pernah menaruh key `service_role` di frontend.
 - Endpoint chat dapat diakses publik setelah website dideploy. Jaga API key dan
@@ -128,7 +142,9 @@ dan waktu terakhir. Hasil game tidak dikirim ke Supabase.
 
 1. Buat project di [Supabase](https://supabase.com/) dan buka **SQL Editor**.
 2. Jalankan seluruh isi `supabase/schema.sql`. Script ini membuat profil,
-   event pengisian, trigger pendaftaran siswa, dan kebijakan Row Level Security.
+   event pengisian, jadwal konseling otomatis, trigger pendaftaran siswa, dan
+   kebijakan Row Level Security. Jalankan ulang setelah memperbarui website
+   agar fungsi ketersediaan serta pemesanan slot ikut terpasang.
 3. Buka **Project Settings → API**. Salin **Project URL** dan **publishable
    key** (atau legacy **anon key**) ke `supabase-config.js`:
    - `url`: Project URL
@@ -151,17 +167,17 @@ dan waktu terakhir. Hasil game tidak dikirim ke Supabase.
    **B. Atur peran guru.** Buka **SQL Editor → New query**. Salin SQL di bawah,
    lalu ganti nilai contoh sebelum menekan **Run**:
    - `guru@example.com`: email akun guru yang baru dibuat.
-   - `'a'`: slot guru yang belum dipakai (`a`, `b`, `c`, atau `d`). Gunakan
+   - `'a'`: slot guru yang belum dipakai (`a`, `b`, atau `c`). Gunakan
      huruf kecil dan jangan hapus tanda petiknya.
-   - `'Bu Aisha'`: nama guru yang ingin ditampilkan di website.
+   - `'Bu Aisyah'`: nama guru yang ingin ditampilkan di website.
 
-   Contoh ini untuk Bu Aisha, email `guru@example.com`, dan slot `a`:
+   Contoh ini untuk Bu Aisyah, email `guru@example.com`, dan slot `a`:
 
    ```sql
    update public.profiles as p
    set role = 'teacher',
        teacher_slot = 'a',
-       display_name = 'Bu Aisha'
+       display_name = 'Bu Aisyah'
    from auth.users as u
    where u.id = p.id
      and lower(u.email) = lower('guru@example.com');
@@ -182,15 +198,19 @@ dan waktu terakhir. Hasil game tidak dikirim ke Supabase.
    Jika hasilnya kosong, pastikan akun sudah muncul di **Authentication →
    Users** dan email di query sama persis dengan email akun.
 
-   Slot `a`, `b`, `c`, dan `d` masing-masing hanya boleh dipakai satu akun guru.
-   Pada pilihan guru di website, slot contoh ditampilkan sebagai Bu Aisha,
-   Pak Arif, Bu Nisa, dan Pak Dimas. Sesuaikan nama yang ditampilkan dengan
-   guru sebenarnya; jangan gunakan slot yang sudah dipakai akun guru lain.
+   Gunakan slot `a` untuk Bu Aisyah (Kelas XI), `b` untuk Bu Rizka (Kelas X),
+   dan `c` untuk Bu Layla (Kelas XII). Slot `a`, `b`, dan `c` masing-masing
+   hanya boleh dipakai satu akun guru. Guru masuk dari pilihan profil yang
+   sesuai lalu mengisi kode akses yang diverifikasi server.
    Pendaftaran publik di website hanya membuat akun siswa. Siswa dapat memilih
    guru pendamping dari halaman Profil.
-6. Commit file ke GitHub dan tunggu Vercel deploy. Siswa mendaftar/masuk dengan
+6. Jadwal konsultasi tersedia Senin–Rabu mengikuti jam per guru, serta slot
+   45 menit pada rentang Kamis di jadwal yang ditampilkan. Satu slot hanya
+   dapat dipesan seorang siswa; pemesanan langsung muncul di dashboard guru
+   yang dipilih. Siswa dan guru memerlukan koneksi Supabase.
+7. Commit file ke GitHub dan tunggu Vercel deploy. Siswa mendaftar/masuk dengan
    akun Supabase yang sama di setiap perangkat. Guru masuk dengan akun yang
-   dibuat admin, lalu buka **Explore BK → Rekap Minat & Bakat**.
+   dibuat admin; dashboard jadwal otomatis terbuka setelah login.
 
 Akun demo lokal sebelumnya tidak otomatis menjadi akun Supabase. Pengguna perlu
 mendaftar/masuk kembali. Riwayat dan status kuis lama di `localStorage` juga

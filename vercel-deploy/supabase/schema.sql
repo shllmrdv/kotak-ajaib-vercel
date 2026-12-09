@@ -135,3 +135,201 @@ create policy "students_and_assigned_teachers_read_completions"
 
 grant select, update on public.profiles to authenticated;
 grant select, insert on public.interest_completion_events to authenticated;
+
+create table if not exists public.counseling_appointments (
+  id uuid primary key default gen_random_uuid(),
+  student_id uuid not null references public.profiles (id) on delete cascade,
+  teacher_slot text not null check (teacher_slot in ('a', 'b', 'c')),
+  appointment_date date not null,
+  start_time time not null,
+  topic text not null,
+  note text not null default '',
+  status text not null default 'scheduled'
+    check (status in ('scheduled', 'completed', 'cancelled')),
+  created_at timestamptz not null default now()
+);
+
+create unique index if not exists counseling_appointments_one_active_slot
+  on public.counseling_appointments (teacher_slot, appointment_date, start_time)
+  where status = 'scheduled';
+
+create index if not exists counseling_appointments_student_time
+  on public.counseling_appointments (student_id, appointment_date, start_time);
+
+alter table public.counseling_appointments enable row level security;
+
+drop policy if exists "students_and_assigned_teachers_read_appointments"
+  on public.counseling_appointments;
+create policy "students_and_assigned_teachers_read_appointments"
+  on public.counseling_appointments
+  for select
+  to authenticated
+  using (
+    student_id = (select auth.uid())
+    or teacher_slot = public.current_kotakajaib_teacher_slot()
+  );
+
+drop policy if exists "teachers_update_appointments"
+  on public.counseling_appointments;
+create policy "teachers_update_appointments"
+  on public.counseling_appointments
+  for update
+  to authenticated
+  using (teacher_slot = public.current_kotakajaib_teacher_slot())
+  with check (
+    teacher_slot = public.current_kotakajaib_teacher_slot()
+    and status in ('scheduled', 'completed', 'cancelled')
+  );
+
+drop policy if exists "teachers_read_students_with_appointments"
+  on public.profiles;
+create policy "teachers_read_students_with_appointments"
+  on public.profiles
+  for select
+  to authenticated
+  using (
+    role = 'student'
+    and exists (
+      select 1
+      from public.counseling_appointments as a
+      where a.student_id = profiles.id
+        and a.teacher_slot = public.current_kotakajaib_teacher_slot()
+    )
+  );
+
+grant select on public.counseling_appointments to authenticated;
+grant update (status) on public.counseling_appointments to authenticated;
+
+create or replace function public.counseling_schedule_slots(
+  p_teacher_slot text,
+  p_appointment_date date
+)
+returns table (start_time time)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_role text;
+  v_weekday integer;
+begin
+  select p.role into v_role
+  from public.profiles as p
+  where p.id = (select auth.uid());
+
+  if v_role is distinct from 'student' then
+    return;
+  end if;
+
+  v_weekday := extract(isodow from p_appointment_date);
+  if p_teacher_slot = 'a' and v_weekday between 1 and 3 then
+    return query select unnest(array['07:30'::time, '08:15'::time]);
+  elsif p_teacher_slot = 'a' and v_weekday = 4 then
+    return query select unnest(array['09:00'::time, '09:45'::time]);
+  elsif p_teacher_slot = 'b' and v_weekday between 1 and 3 then
+    return query select unnest(array['09:00'::time, '09:45'::time]);
+  elsif p_teacher_slot = 'b' and v_weekday = 4 then
+    return query select unnest(array['10:30'::time, '11:15'::time]);
+  elsif p_teacher_slot = 'c' and v_weekday between 1 and 3 then
+    return query select unnest(array['10:30'::time, '11:15'::time]);
+  elsif p_teacher_slot = 'c' and v_weekday = 4 then
+    return query select unnest(array['13:00'::time, '13:45'::time]);
+  end if;
+end;
+$$;
+
+create or replace function public.get_available_counseling_slots(
+  p_teacher_slot text,
+  p_appointment_date date
+)
+returns table (start_time text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select to_char(slots.start_time, 'HH24:MI')
+  from public.counseling_schedule_slots(p_teacher_slot, p_appointment_date) as slots
+  where p_appointment_date >= (now() at time zone 'Asia/Jakarta')::date
+    and not exists (
+      select 1
+      from public.counseling_appointments as a
+      where a.teacher_slot = p_teacher_slot
+        and a.appointment_date = p_appointment_date
+        and a.start_time = slots.start_time
+        and a.status = 'scheduled'
+    )
+    and (
+      p_appointment_date > (now() at time zone 'Asia/Jakarta')::date
+      or slots.start_time > (now() at time zone 'Asia/Jakarta')::time
+    )
+  order by slots.start_time;
+$$;
+
+create or replace function public.book_counseling_appointment(
+  p_teacher_slot text,
+  p_appointment_date date,
+  p_start_time time,
+  p_topic text,
+  p_note text
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_role text;
+  v_appointment_id uuid;
+begin
+  select p.role into v_role
+  from public.profiles as p
+  where p.id = (select auth.uid());
+
+  if v_role is distinct from 'student' then
+    raise exception 'Hanya akun siswa yang dapat memesan jadwal.';
+  end if;
+  if p_appointment_date is null
+    or p_appointment_date < (now() at time zone 'Asia/Jakarta')::date
+    or not exists (
+      select 1
+      from public.counseling_schedule_slots(p_teacher_slot, p_appointment_date) as slots
+      where slots.start_time = p_start_time
+    )
+    or not exists (
+      select 1
+      from public.get_available_counseling_slots(p_teacher_slot, p_appointment_date) as slots
+      where slots.start_time = to_char(p_start_time, 'HH24:MI')
+    )
+  then
+    raise exception 'Slot jadwal tidak tersedia. Pilih hari dan waktu dari jadwal guru.';
+  end if;
+
+  insert into public.counseling_appointments (
+    student_id, teacher_slot, appointment_date, start_time, topic, note
+  )
+  values (
+    (select auth.uid()),
+    p_teacher_slot,
+    p_appointment_date,
+    p_start_time,
+    left(coalesce(nullif(trim(p_topic), ''), 'Belum disebutkan'), 80),
+    left(coalesce(p_note, ''), 1000)
+  )
+  returning id into v_appointment_id;
+
+  return v_appointment_id;
+exception
+  when unique_violation then
+    raise exception 'Waktu ini baru saja dipesan siswa lain. Pilih slot yang masih tersedia.'
+      using errcode = '23505';
+end;
+$$;
+
+revoke all on function public.counseling_schedule_slots(text, date) from public;
+revoke all on function public.get_available_counseling_slots(text, date) from public;
+revoke all on function public.book_counseling_appointment(text, date, time, text, text) from public;
+grant execute on function public.counseling_schedule_slots(text, date) to authenticated;
+grant execute on function public.get_available_counseling_slots(text, date) to authenticated;
+grant execute on function public.book_counseling_appointment(text, date, time, text, text) to authenticated;
