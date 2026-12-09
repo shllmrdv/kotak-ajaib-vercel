@@ -74,9 +74,8 @@ Jika belum menambahkannya saat import:
    - **Type**: pilih **Secret/Sensitive** jika pilihan tersebut ditampilkan.
 4. Tambahkan variable kedua:
    - **Key/Name**: `TEACHER_ACCESS_CODE`
-   - **Value**: kode akses khusus guru BK yang ditetapkan sekolah. Gunakan
-     kode awal yang diminta untuk prototipe, tetapi ganti dengan kode rahasia
-     yang tidak dibagikan jika deployment digunakan sungguhan.
+   - **Value**: buat kode akses rahasia baru yang ditetapkan sekolah. Kode ini
+     tidak memiliki nilai bawaan dan tidak dapat dilihat kembali dari website.
    - **Environments**: pilih **Production** (dan **Preview** bila diperlukan).
    - **Type**: pilih **Secret/Sensitive** jika tersedia. Jangan simpan kodenya
      di HTML, file konfigurasi browser, atau repository.
@@ -88,6 +87,11 @@ Jika belum menambahkannya saat import:
 Saat server lokal dijalankan melalui `START_WEBSITE.bat`, terminal meminta
 kode akses guru secara tersembunyi bila `TEACHER_ACCESS_CODE` belum diatur.
 Masukkan kode yang ditetapkan sekolah.
+
+Jika kode akses terlupa, admin harus mengganti nilai `TEACHER_ACCESS_CODE`
+di Environment Variables Vercel lalu redeploy. Untuk server lokal, hentikan
+server dan jalankan ulang `START_WEBSITE.bat`, lalu tetapkan kode baru saat
+diminta. Kode akses bersama ini berbeda dari password akun guru.
 
 Tidak perlu menambahkan `GEMINI_MODEL` untuk penggunaan biasa. Backend memakai
 default `gemini-3.5-flash-lite`; jika ingin menggantinya, tambahkan variable
@@ -202,12 +206,26 @@ dan waktu terakhir. Hasil game tidak dikirim ke Supabase.
    dan `c` untuk Bu Layla (Kelas XII). Slot `a`, `b`, dan `c` masing-masing
    hanya boleh dipakai satu akun guru. Guru masuk dari pilihan profil yang
    sesuai lalu mengisi kode akses yang diverifikasi server.
-   Pendaftaran publik di website hanya membuat akun siswa. Siswa dapat memilih
-   guru pendamping dari halaman Profil.
-6. Jadwal konsultasi tersedia Senin–Rabu mengikuti jam per guru, serta slot
-   45 menit pada rentang Kamis di jadwal yang ditampilkan. Satu slot hanya
-   dapat dipesan seorang siswa; pemesanan langsung muncul di dashboard guru
-   yang dipilih. Siswa dan guru memerlukan koneksi Supabase.
+   Pendaftaran publik hanya membuat akun siswa. Akun untuk tiga guru harus
+   dibuat admin melalui **Authentication → Users**, lalu diberi peran `teacher`
+   dan slot `a`, `b`, atau `c` di `profiles`. Login Guru BK menampilkan tiga
+   profil tersebut dan harus cocok dengan email akun; website tidak memberi
+   hak guru kepada akun baru dari browser. Satu akun guru digunakan per slot.
+   Saat siswa mendaftar, isi nama, kelas, email, dan guru BK pendamping. Siswa
+   juga wajib mengisi nomor telepon ketika mengajukan konsultasi.
+6. Jadwal konsultasi berdurasi 45 menit:
+
+   | Guru | Senin–Rabu | Kamis |
+   | --- | --- | --- |
+   | Bu Aisyah | 07.30, 08.15 | 09.00, 09.45 |
+   | Bu Rizka | 09.00, 09.45 | 10.30, 11.15 |
+   | Bu Layla | 10.30, 11.15 | 13.00, 13.45 |
+
+   Slot yang sudah dipesan tetap ditampilkan tetapi tidak bisa dipilih. Jika
+   slot baru saja dipesan siswa lain, pilih waktu lain yang masih tersedia.
+   Nomor telepon hanya ditampilkan pada jadwal guru yang menerima permintaan.
+   Setelah perubahan schema, jalankan kembali seluruh `supabase/schema.sql`
+   pada SQL Editor agar kolom dan fungsi RPC baru terpasang.
 7. Commit file ke GitHub dan tunggu Vercel deploy. Siswa mendaftar/masuk dengan
    akun Supabase yang sama di setiap perangkat. Guru masuk dengan akun yang
    dibuat admin; dashboard jadwal otomatis terbuka setelah login.

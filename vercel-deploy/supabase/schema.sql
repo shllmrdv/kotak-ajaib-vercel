@@ -1,6 +1,7 @@
 create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   display_name text not null,
+  class_name text not null default '',
   role text not null default 'student'
     check (role in ('student', 'teacher')),
   teacher_slot text,
@@ -14,6 +15,9 @@ create table if not exists public.profiles (
   constraint profiles_assigned_teacher_slot_check
     check (assigned_teacher_slot in ('a', 'b', 'c', 'd'))
 );
+
+alter table public.profiles
+  add column if not exists class_name text not null default '';
 
 create unique index if not exists profiles_one_teacher_per_slot
   on public.profiles (teacher_slot)
@@ -35,12 +39,17 @@ security definer
 set search_path = ''
 as $$
 begin
-  insert into public.profiles (id, display_name, role, assigned_teacher_slot)
+  insert into public.profiles (id, display_name, class_name, role, assigned_teacher_slot)
   values (
     new.id,
     coalesce(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), 'Siswa'),
+    coalesce(nullif(trim(new.raw_user_meta_data ->> 'class_name'), ''), ''),
     'student',
-    'a'
+    case
+      when new.raw_user_meta_data ->> 'assigned_teacher_slot' in ('a', 'b', 'c')
+        then new.raw_user_meta_data ->> 'assigned_teacher_slot'
+      else 'a'
+    end
   )
   on conflict (id) do nothing;
   return new;
@@ -142,12 +151,16 @@ create table if not exists public.counseling_appointments (
   teacher_slot text not null check (teacher_slot in ('a', 'b', 'c')),
   appointment_date date not null,
   start_time time not null,
+  student_phone text not null default '',
   topic text not null,
   note text not null default '',
   status text not null default 'scheduled'
     check (status in ('scheduled', 'completed', 'cancelled')),
   created_at timestamptz not null default now()
 );
+
+alter table public.counseling_appointments
+  add column if not exists student_phone text not null default '';
 
 create unique index if not exists counseling_appointments_one_active_slot
   on public.counseling_appointments (teacher_slot, appointment_date, start_time)
@@ -267,12 +280,44 @@ as $$
   order by slots.start_time;
 $$;
 
+create or replace function public.get_counseling_schedule(
+  p_teacher_slot text,
+  p_appointment_date date
+)
+returns table (start_time text, is_available boolean)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select
+    to_char(slots.start_time, 'HH24:MI'),
+    not exists (
+      select 1
+      from public.counseling_appointments as a
+      where a.teacher_slot = p_teacher_slot
+        and a.appointment_date = p_appointment_date
+        and a.start_time = slots.start_time
+        and a.status = 'scheduled'
+    )
+  from public.counseling_schedule_slots(p_teacher_slot, p_appointment_date) as slots
+  where p_appointment_date >= (now() at time zone 'Asia/Jakarta')::date
+    and (
+      p_appointment_date > (now() at time zone 'Asia/Jakarta')::date
+      or slots.start_time > (now() at time zone 'Asia/Jakarta')::time
+    )
+  order by slots.start_time;
+$$;
+
+drop function if exists public.book_counseling_appointment(text, date, time, text, text);
+
 create or replace function public.book_counseling_appointment(
   p_teacher_slot text,
   p_appointment_date date,
   p_start_time time,
   p_topic text,
-  p_note text
+  p_note text,
+  p_student_phone text
 )
 returns uuid
 language plpgsql
@@ -282,6 +327,7 @@ as $$
 declare
   v_role text;
   v_appointment_id uuid;
+  v_student_phone text;
 begin
   select p.role into v_role
   from public.profiles as p
@@ -289,6 +335,10 @@ begin
 
   if v_role is distinct from 'student' then
     raise exception 'Hanya akun siswa yang dapat memesan jadwal.';
+  end if;
+  v_student_phone := regexp_replace(coalesce(p_student_phone, ''), '[^0-9]', '', 'g');
+  if v_student_phone !~ '^62[0-9]{7,13}$' then
+    raise exception 'Nomor telepon Indonesia tidak valid.';
   end if;
   if p_appointment_date is null
     or p_appointment_date < (now() at time zone 'Asia/Jakarta')::date
@@ -307,13 +357,14 @@ begin
   end if;
 
   insert into public.counseling_appointments (
-    student_id, teacher_slot, appointment_date, start_time, topic, note
+    student_id, teacher_slot, appointment_date, start_time, student_phone, topic, note
   )
   values (
     (select auth.uid()),
     p_teacher_slot,
     p_appointment_date,
     p_start_time,
+    v_student_phone,
     left(coalesce(nullif(trim(p_topic), ''), 'Belum disebutkan'), 80),
     left(coalesce(p_note, ''), 1000)
   )
@@ -329,7 +380,12 @@ $$;
 
 revoke all on function public.counseling_schedule_slots(text, date) from public;
 revoke all on function public.get_available_counseling_slots(text, date) from public;
-revoke all on function public.book_counseling_appointment(text, date, time, text, text) from public;
+revoke all on function public.get_counseling_schedule(text, date) from public;
+revoke all on function public.book_counseling_appointment(text, date, time, text, text, text) from public;
 grant execute on function public.counseling_schedule_slots(text, date) to authenticated;
 grant execute on function public.get_available_counseling_slots(text, date) to authenticated;
-grant execute on function public.book_counseling_appointment(text, date, time, text, text) to authenticated;
+grant execute on function public.get_counseling_schedule(text, date) to authenticated;
+grant execute on function public.book_counseling_appointment(text, date, time, text, text, text) to authenticated;
+
+-- Ask PostgREST to refresh its function/schema cache after this script is run.
+notify pgrst, 'reload schema';

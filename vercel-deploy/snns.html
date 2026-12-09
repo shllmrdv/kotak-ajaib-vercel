@@ -84,12 +84,12 @@
 <header><div class="logo">✦ Kotak Ajaib</div><nav><button onclick="show('home')">Home</button><button hidden="" id="navExplore" onclick="show('explore')">Explore</button><button hidden="" id="navProfile" onclick="show('profile')">Profile</button><button hidden="" id="navLogout" onclick="logout()">Logout</button></nav></header>
 <main>
 <section class="page active" id="home"><div class="hero"><div><div class="tag">WELCOME TO YOUR SAFE SPACE</div><h1>A little space for <em>every feeling.</em></h1><p>Your space, your pace. Tempat untuk mengenal diri, menyimpan cerita, dan menemukan pengetahuan baru.</p><button class="btn" onclick="start()">Get Started →</button></div><div class="art"><span class="gift-mark">✧</span><div aria-hidden="true" class="hero-stars"><span>✦</span><span>✧</span><span>✳</span><span>✦</span><span>✧</span><span>✦</span><span>✳</span><span>✧</span></div></div></div></section>
-<section class="page" id="auth"><div class="glass panel" style="max-width:520px"><div class="tag">WELCOME BACK</div><h1 id="authTitle">Sign In</h1><p>Masuk atau buat akun siswa. Akun guru dibuat oleh admin.</p><form id="authForm"><div hidden="" id="registerFields"><label>Nama panggilan</label><input id="regName" maxlength="50"/></div><label>Email</label><input id="authEmail" required="" type="email"/><label>Password (minimal 6 karakter)</label><div class="password-field"><button aria-label="Tampilkan sandi" aria-pressed="false" class="eye-toggle" onclick="togglePassword()" type="button">👁 Lihat sandi</button><input id="authPassword" minlength="6" required="" type="password"/></div><p><button class="btn" id="authSubmit">Sign In</button></p></form><button class="btn secondary" id="authToggle" onclick="toggleAuth()">Create Account</button><p id="authMessage" role="status"></p><div class="notice">Akun dan rekap pengisian tersinkron melalui Supabase setelah konfigurasi selesai. Hanya status/waktu pengisian Minat &amp; Bakat yang dibagikan kepada guru pendamping.</div></div></section>
+<section class="page" id="auth"><div class="glass panel" style="max-width:520px"><div class="tag">WELCOME BACK</div><h1 id="authTitle">Masuk Siswa</h1><p id="authIntro">Masuk atau buat akun siswa.</p><form id="authForm"><div hidden="" id="registerFields"><label for="regName">Nama lengkap</label><input id="regName" maxlength="80"/><label for="regClass">Kelas</label><input id="regClass" maxlength="40" placeholder="Contoh: XI IPA 1"/><label for="regTeacher">Guru BK pendamping</label><select id="regTeacher"></select></div><label>Email</label><input id="authEmail" required="" type="email"/><label>Password (minimal 6 karakter)</label><div class="password-field"><button aria-label="Tampilkan sandi" aria-pressed="false" class="eye-toggle" onclick="togglePassword()" type="button">👁 Lihat sandi</button><input id="authPassword" minlength="6" required="" type="password"/></div><p><button class="btn" id="authSubmit">Sign In</button></p></form><button class="btn secondary" id="authToggle" onclick="toggleAuth()">Buat Akun Siswa</button><p id="authMessage" role="status"></p><div class="notice">Akun dan rekap pengisian tersinkron melalui Supabase setelah konfigurasi selesai. Hanya status/waktu pengisian Minat &amp; Bakat yang dibagikan kepada guru pendamping.</div></div></section>
 <section class="page" id="checkin"><div class="glass panel center"><div class="tag">DAILY VIBE CHECK</div><h1>Hey, what's your vibe today?</h1><p>Pilih yang paling cocok dengan perasaanmu. Klik emojinya dan lihat kejutan kecilnya!</p><div class="moods" id="checkinChoices"></div><label>Ingin mencatat sesuatu? (Opsional)</label><textarea id="checkinNote" placeholder="Hari ini aku merasa..."></textarea><p><button class="btn" onclick="finishCheckin()">Let's Explore →</button></p><p id="checkinMessage"></p></div></section>
 <section class="page" id="explore"><div class="center"><div class="tag">YOUR LITTLE UNIVERSE</div><h1 id="greeting">Hey, welcome back!</h1><p>Your space, your pace. Pick what you need ♡</p></div><div class="glass quote"><div class="tag">QUOTE OF THE DAY</div><h2 id="quoteText">Small steps still count.</h2><p id="quoteTranslation">Langkah kecil tetap berarti.</p></div><div class="grid" id="exploreCards"></div></section>
 <section class="page" id="profile"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">MY LITTLE PROFILE</div><h1 id="profileName"></h1><p id="profileRole"></p><p id="profileEmail"></p><p id="profileJoined"></p><div class="stats"><div class="stat"><strong id="statOne">0</strong><small id="labelOne">Stories</small></div><div class="stat"><strong id="statTwo">0</strong><small id="labelTwo">Moods</small></div><div class="stat"><strong id="statThree">—</strong><small id="labelThree">Latest</small></div></div><div id="studentSettings"><h2>My BK Counselor</h2><p>Pilih guru pendamping dari daftar nama contoh berikut. Nama dan profil dapat disesuaikan oleh pihak sekolah.</p><select id="studentTeacher"></select><p><button class="btn" onclick="saveAssignment()">Save My Counselor</button></p><p id="assignmentMessage"></p><details class="privacy-details"><summary>🔒 Bagaimana data mood-ku digunakan?</summary><p>Nama, pilihan mood, dan waktunya dapat dilihat guru BK pendamping yang terhubung. Isi Dear Diary, catatan pribadi, dan jawaban game tidak ditampilkan. Untuk penggunaan nyata, sekolah harus menyediakan persetujuan dan kebijakan privasi yang jelas.</p></details></div><div hidden="" id="teacherDashboard"><h2>Teacher's Corner</h2><p id="teacherIdentity"></p><div class="dashgrid"><div class="dash"><h2>Perkembangan Mood Siswa</h2><p>Riwayat mood berdasarkan guru pendamping.</p><div id="teacherMoodList"></div></div><div class="dash" hidden><h2>Consultation Inbox</h2><p>Permintaan konsultasi untuk akun guru ini.</p><div id="teacherInbox"></div></div></div><p><button class="btn" onclick="show('meeting')">Manage Counselor Profile →</button></p></div></div></section>
 <section class="page" id="stories"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">YOUR QUIET LITTLE CORNER</div><h1>Dear Diary...</h1><p>Ambil waktu untuk dirimu. Pilih suasana alam yang paling nyaman, lalu mulai menulis.</p><div class="audio-box nature-studio"><div class="tag">NATURE SOUNDS ONLY</div><h2>Sound of Nature</h2><p>Empat suasana favorit untuk journaling: gerimis lembut, burung pagi, malam berbintang, dan kolam senja.</p><div class="nature-choices nature-four" id="natureChoices"></div><div class="row"><button class="btn" onclick="startNature()">Putar Suasana</button><button class="btn secondary" onclick="stopSound()">Berhenti</button><strong id="soundStatus">Belum ada suara diputar</strong></div><label for="soundVolume">Volume lembut</label><input id="soundVolume" max="100" min="0" oninput="changeVolume()" type="range" value="18"/><p class="hint">Audio bawaan dibuat dari sintesis suara browser, bukan rekaman alam asli. Suara burung, jangkrik, dan katak disimulasikan. Untuk suara alam yang benar-benar realistis, kamu bisa memasukkan rekaman milikmu sendiri di bawah.</p><label for="ownAudio">Punya rekaman alam MP3/WAV sendiri?</label><input accept="audio/*" id="ownAudio" onchange="loadOwnAudio()" type="file"/><audio controls="" hidden="" id="uploadedAudio" loop="" style="width:100%;margin-top:12px"></audio><p class="hint">Satu sesi suara bawaan berlangsung hingga 60 menit selama halaman terbuka. Unggahan audio hanya diputar di perangkat ini.</p></div><form id="storyForm" class="journal-paper"><label for="storyTitle">Judul cerita</label><input id="storyTitle" maxlength="120" placeholder="A little piece of today..."/><label for="storyText">Dear Diary, today...</label><textarea id="storyText" maxlength="10000" placeholder="Dear Diary... tulis apa pun yang ingin kamu ceritakan hari ini ♡" required="" rows="8"></textarea><p><button class="btn">Save My Story</button></p></form><p id="storyMessage"></p><h2>My Story Archive</h2><div id="storyList"></div><div class="notice">Isi jurnal tidak tampil dalam dashboard guru BK. Prototype ini hanya untuk data fiktif dan tidak aman untuk cerita pribadi siswa sungguhan.</div></div></section>
-<section class="page" id="meeting"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">SOMETIMES TALKING HELPS</div><h1>Talk It Out</h1><p>A little talk can be a good start.</p><div hidden="" id="teacherEditor"><p id="teacherSlotInfo"></p><label>👩‍🏫 Nama guru BK (boleh diperbarui guru)</label><input id="teacherName"/><label>WhatsApp diawali 62 (opsional)</label><input id="teacherPhone" placeholder="6281234567890"/><label>Pesan perkenalan</label><textarea id="teacherBio"></textarea><label>Foto profil (maks 300 KB)</label><input accept="image/png,image/jpeg,image/webp" id="teacherPhoto" type="file"/><p><button class="btn" onclick="saveTeacher()">Save Counselor Profile</button></p><p id="teacherMessage"></p></div><div id="studentMeeting"><h2>Meet Your Counselor</h2><div id="teacherDirectory"></div><h2>Request Consultation</h2><label>Pilih guru</label><select id="requestTeacher"></select><label>Topik</label><select id="requestTopic"><option>Pribadi dan emosi</option><option>Belajar</option><option>Pertemanan</option><option>Karier</option><option>Belum tahu</option></select><div class="schedule-card"><div class="tag">PILIH WAKTU YANG NYAMAN</div><h3>Let us find a day to talk 📅</h3><p>Tanggal dan jam yang kamu ajukan masih perlu dikonfirmasi oleh guru BK.</p><div class="schedule-grid"><div><label for="requestDate">Tanggal konsultasi</label><input type="date" id="requestDate" onchange="updateConsultDay()" required></div><div><label for="requestTime">Pilihan waktu</label><select id="requestTime"><option value="09:00">09.00</option><option value="10:00">10.00</option><option value="11:00">11.00</option><option value="13:00">13.00</option><option value="14:00">14.00</option><option value="15:00">15.00</option></select></div></div><p id="requestDayPreview" class="schedule-day">Pilih tanggal untuk melihat harinya ✨</p></div><label>Pesan singkat (opsional)</label><textarea id="requestText"></textarea><p><button class="btn" onclick="sendRequest()">Send Request</button></p><p id="requestMessage"></p></div></div></section>
+<section class="page" id="meeting"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">SOMETIMES TALKING HELPS</div><h1>Talk It Out</h1><p>A little talk can be a good start.</p><div hidden="" id="teacherEditor"><p id="teacherSlotInfo"></p><label>👩‍🏫 Nama guru BK (boleh diperbarui guru)</label><input id="teacherName"/><label>WhatsApp diawali 62 (opsional)</label><input id="teacherPhone" placeholder="6281234567890"/><label>Pesan perkenalan</label><textarea id="teacherBio"></textarea><label>Foto profil (maks 300 KB)</label><input accept="image/png,image/jpeg,image/webp" id="teacherPhoto" type="file"/><p><button class="btn" onclick="saveTeacher()">Save Counselor Profile</button></p><p id="teacherMessage"></p></div><div id="studentMeeting"><h2>Meet Your Counselor</h2><div id="teacherDirectory"></div><h2>Request Consultation</h2><label>Pilih guru</label><select id="requestTeacher"></select><label>Topik</label><select id="requestTopic"><option>Pribadi dan emosi</option><option>Belajar</option><option>Pertemanan</option><option>Karier</option><option>Belum tahu</option></select><div class="schedule-card"><div class="tag">PILIH WAKTU YANG NYAMAN</div><h3>Jadwal konsultasi 45 menit 📅</h3><p>Pilih tanggal untuk melihat semua slot. Slot bertanda sudah dipesan tidak bisa dipilih.</p><div class="schedule-grid"><div><label for="requestDate">Tanggal konsultasi</label><input type="date" id="requestDate" onchange="updateConsultDay()" required></div><div><label for="requestTime">Pilihan waktu</label><select id="requestTime" required><option value="">Pilih tanggal dahulu</option></select></div></div><p id="requestDayPreview" class="schedule-day">Pilih tanggal untuk melihat jadwal ✨</p><p class="teacher-small">Jadwal: Senin–Rabu Bu Aisyah 07.30–09.00, Bu Rizka 09.00–10.30, Bu Layla 10.30–12.00. Kamis: masing-masing 09.00–10.30, 10.30–12.00, dan 13.00–14.30.</p></div><label for="requestPhone">Nomor telepon siswa (wajib, format Indonesia 08… atau 62…)</label><input id="requestPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required><label for="requestText">Pesan singkat (opsional)</label><textarea id="requestText"></textarea><p><button class="btn" onclick="sendRequest()">Send Request</button></p><p id="requestMessage" role="status"></p></div></div></section>
 <section class="page" id="calm"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">PAUSE, BREATHE, RESET</div><h1>Recharge Zone</h1><p>Six little exercises to support your day.</p><div class="tabs" id="exerciseTabs"></div><div class="entry" id="exercisePanel"></div><p id="exerciseMessage" role="status" aria-live="polite"></p><div id="exerciseHistory" hidden></div></div></section>
 <section class="page" id="library"><button class="btn secondary" onclick="backHome()">← Kembali</button><div class="glass panel"><div class="tag">ONE SPACE, 50 PRACTICAL IDEAS ✦</div><h1>🧠 Brain Snacks</h1><p class="lead">Satu tempat untuk 50 topik kehidupan siswa: belajar, fokus, emosi, pertemanan, kebiasaan, dan perencanaan diri. Tidak perlu masuk ke submenu lain. Pilih topik untuk melihat penjelasan, contoh sehari-hari, langkah yang bisa dicoba, serta kapan sebaiknya meminta bantuan.</p><div class="notice">🌱 <strong>Belajar pelan-pelan itu boleh.</strong> Kamu tidak harus mencoba semua tips sekaligus. Pilih satu yang paling sesuai dengan keadaanmu hari ini.</div><label for="quickSearch">🔎 Cari topik yang ingin dipelajari</label><input id="quickSearch" oninput="renderQuick()" placeholder="Contoh: takut presentasi, fokus, teman, tugas..."/><div class="filters" id="quickFilters"></div><p id="brainFiftyCount" class="teacher-small"></p><div class="listgrid" id="quickGrid"></div><div id="quickDetail" aria-live="polite"></div><div hidden aria-hidden="true" id="brainLegacy"><button id="brainSelfTab"></button><button id="brainQuickTab"></button><div id="brainSelfPanel"><input id="selfSearch"/><div id="selfFilters"></div><p id="selfCount"></p><div id="selfGrid"></div><div id="selfDetail"></div></div><div id="brainQuickPanel"></div></div></div></section>
 <section class="page" id="friend"><button class="btn secondary" onclick="backHome()">← Back</button><div class="glass panel"><div class="tag">YOUR REFLECTION BUDDY</div><h1>TemanMU ♡</h1><div class="notice">TemanMU menggunakan AI bila server terhubung. Obrolan diproses oleh layanan AI untuk menjawab pesanmu, jadi hindari mengirim data identitas atau informasi yang sangat pribadi. TemanMU bukan pengganti guru BK, psikolog, atau layanan darurat.</div><div aria-live="polite" class="chat" id="chatLog"></div><div class="quick" id="chatPrompts"></div><form id="chatForm"><label>Your Message</label><textarea id="chatText" maxlength="1000" placeholder="Hai, hari ini aku..."></textarea><p><button class="btn">Send Message</button></p></form><button class="btn secondary" onclick="show('meeting')">Talk to My Counselor →</button></div></section>
@@ -142,17 +142,17 @@ function show(page){
 }
 function start(){if(!current){show('auth');if(!supabaseClient)$('authMessage').textContent='Konfigurasi Supabase belum diisi di supabase-config.js.'}else if(current.role==='teacher')show('teacherExplore');else if(!checked)prepareCheckin();else show('explore')}
 function backHome(){show(current?.role==='teacher'?'profile':'explore')}
-function toggleAuth(){registerMode=!registerMode;$('registerFields').hidden=!registerMode;$('authTitle').textContent=registerMode?'Create Student Account':'Sign In';$('authSubmit').textContent=registerMode?'Register':'Sign In';$('authToggle').textContent=registerMode?'Already registered? Sign In':'Create Account';$('authMessage').textContent=''}
+function toggleAuth(){registerMode=!registerMode;$('registerFields').hidden=!registerMode;$('regName').required=registerMode;$('regClass').required=registerMode;$('regTeacher').required=registerMode;$('authTitle').textContent=registerMode?'Buat Akun Siswa':'Masuk Siswa';$('authSubmit').textContent=registerMode?'Daftar':'Masuk';$('authToggle').textContent=registerMode?'Sudah punya akun? Masuk':'Buat Akun Siswa';$('authMessage').textContent=''}
 async function activateSupabaseUser(user){
- const {data:profile,error}=await supabaseClient.from('profiles').select('id,display_name,role,teacher_slot,assigned_teacher_slot,created_at').eq('id',user.id).single();
+ const {data:profile,error}=await supabaseClient.from('profiles').select('id,display_name,class_name,role,teacher_slot,assigned_teacher_slot,created_at').eq('id',user.id).single();
  if(error||!profile)throw new Error('Profil akun belum tersedia. Pastikan schema Supabase sudah dipasang. '+(error?.message||''));
  const localAccounts=accounts(),existingIndex=localAccounts.findIndex(account=>account.email===user.email),existing=existingIndex>=0?localAccounts[existingIndex]:null;
- const localAccount={...(existing||{}),id:existing?.id||user.id,email:user.email,name:profile.display_name,role:profile.role,slot:profile.teacher_slot,joined:existing?.joined||profile.created_at||user.created_at};
+ const localAccount={...(existing||{}),id:existing?.id||user.id,email:user.email,name:profile.display_name,className:profile.class_name||'',role:profile.role,slot:profile.teacher_slot,joined:existing?.joined||profile.created_at||user.created_at};
  if(existingIndex>=0)localAccounts[existingIndex]=localAccount;else localAccounts.push(localAccount);
  save('ka_v7_accounts',localAccounts);
  current={...localAccount,authId:user.id,assigned_teacher_slot:profile.assigned_teacher_slot};
  checked=sessionStorage.getItem('ka_v7_checked_'+current.id)==='1';
- $('greeting').textContent='Hey, '+current.name+'! ♡';$('authForm').reset();$('authMessage').textContent='';
+ $('greeting').textContent='Hey, '+current.name+'! ♡';const counselorText='Guru BK pendampingmu: '+teacherName(current.assigned_teacher_slot)+'.';let counselorInfo=$('checkinCounselor');if(!counselorInfo){counselorInfo=document.createElement('p');counselorInfo.id='checkinCounselor';$('checkin').querySelector('.panel').insertBefore(counselorInfo,$('checkinChoices'))}counselorInfo.textContent=counselorText;let exploreCounselor=$('exploreCounselor');if(!exploreCounselor){exploreCounselor=document.createElement('p');exploreCounselor.id='exploreCounselor';$('explore').querySelector('.center').insertBefore(exploreCounselor,$('explore').querySelector('.center').querySelector('p'))}exploreCounselor.textContent=counselorText;if(registerMode){registerMode=false;$('registerFields').hidden=true;$('regName').required=false;$('regClass').required=false;$('regTeacher').required=false;$('authTitle').textContent='Masuk Siswa';$('authSubmit').textContent='Masuk';$('authToggle').textContent='Buat Akun Siswa'}$('authForm').reset();$('authMessage').textContent='';
  if(current.role==='teacher')show('teacherExplore');else if(checked)show('explore');else prepareCheckin();
 }
 $('authForm').addEventListener('submit',async e=>{
@@ -161,8 +161,9 @@ $('authForm').addEventListener('submit',async e=>{
   if(!supabaseClient)throw new Error('Supabase belum dikonfigurasi. Isi URL project dan publishable/anon key di supabase-config.js.');
   const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;
   if(registerMode){
-   const name=$('regName').value.trim()||'Siswa';
-   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}});
+   const name=$('regName').value.trim(),className=$('regClass').value.trim(),teacherSlot=$('regTeacher').value;
+   if(!name||!className||!teacherSlot)throw new Error('Nama, kelas, dan guru BK pendamping wajib diisi.');
+   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name,class_name:className,assigned_teacher_slot:teacherSlot}}});
    if(error)throw new Error(error.message);
    if(!data.session||!data.user){$('authMessage').textContent='Akun dibuat. Cek email untuk konfirmasi, lalu masuk.';return}
    await activateSupabaseUser(data.user);
@@ -1273,23 +1274,23 @@ function friendExtract(text){
   {id:'c',name:'Bu Layla',className:'Kelas XII'}
  ];
  teacherSlots.splice(0,teacherSlots.length,...counselorSlots);
- teacherName=function(slot){return counselorSlots.find(teacher=>teacher.id===slot)?.name||'Guru BK'};
+ teacherName=function(slot){return counselorSlots.find(teacher=>teacher.id===slot)?.name||(current?.role==='teacher'&&current.slot===slot?current.name:'Guru BK')};
  const weekdaySlots={
   a:{1:['07:30','08:15'],2:['07:30','08:15'],3:['07:30','08:15'],4:['09:00','09:45']},
   b:{1:['09:00','09:45'],2:['09:00','09:45'],3:['09:00','09:45'],4:['10:30','11:15']},
   c:{1:['10:30','11:15'],2:['10:30','11:15'],3:['10:30','11:15'],4:['13:00','13:45']}
  };
- let loginRole='student',selectedTeacherSlot='a',teacherSelectionMade=false;
+ let loginRole='student',selectedTeacherSlot='a';
  const teacherGateKey=id=>'ka_v7_teacher_gate_'+id;
  const loginStyle=document.createElement('style');
- loginStyle.textContent='.teacher-login-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.teacher-login-option{margin:0;min-height:44px}.teacher-login-option.selected{background:#7454a5;color:#fff;border-color:#7454a5}.teacher-login-picker{margin-bottom:14px}@media(max-width:520px){.teacher-login-options{grid-template-columns:1fr 1fr}}';
+ loginStyle.textContent='.teacher-login-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.teacher-login-option{margin:0;min-height:44px}.teacher-login-option.selected{background:#7454a5;color:#fff;border-color:#7454a5}.teacher-login-picker{margin-bottom:14px}.teacher-metrics{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.teacher-metric{min-width:0;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px}.teacher-metric small{line-height:1.35;text-wrap:balance}.teacher-metric strong{line-height:1.1}@media(max-width:640px){.teacher-metrics{grid-template-columns:1fr}.teacher-metric{min-height:82px}}';
  document.head.append(loginStyle);
  const form=$('authForm');
  const rolePicker=document.createElement('div');
  rolePicker.className='teacher-login-picker';
- rolePicker.innerHTML='<label>Pilih jenis akun</label><div class="teacher-login-options"></div>';
+ rolePicker.innerHTML='<label>Masuk sebagai</label><div class="teacher-login-options"></div>';
  const options=rolePicker.querySelector('.teacher-login-options');
- const roleButtons=[{id:'student',name:'Siswa'},...counselorSlots.map(t=>({id:t.id,name:t.name}))];
+ const roleButtons=[{id:'student',name:'Siswa'},{id:'teacher',name:'Guru BK'}];
  roleButtons.forEach((role,index)=>{
   const button=document.createElement('button');
   button.type='button';
@@ -1297,32 +1298,45 @@ function friendExtract(text){
   button.textContent=role.name;
   button.setAttribute('aria-pressed',String(index===0));
   button.onclick=()=>{
-   loginRole=role.id==='student'?'student':'teacher';
-   if(role.id!=='student'){
-    selectedTeacherSlot=role.id;
-    teacherSelectionMade=true;
-    teacherIdentity.textContent=counselorSlots.find(teacher=>teacher.id===role.id).name+' — '+counselorSlots.find(teacher=>teacher.id===role.id).className;
-   }
+   loginRole=role.id;
    roleButtons.forEach((entry,i)=>{
     options.children[i].classList.toggle('selected',entry.id===role.id);
     options.children[i].setAttribute('aria-pressed',String(entry.id===role.id));
    });
    teacherFields.hidden=loginRole!=='teacher';
    $('authToggle').hidden=loginRole==='teacher';
-   if(loginRole==='teacher'&&registerMode)toggleAuth();
+   $('authIntro').textContent=loginRole==='teacher'
+    ? 'Masuk menggunakan email akun, password, dan kode akses Guru BK.'
+    : 'Masuk atau buat akun siswa.';
+   $('authTitle').textContent=loginRole==='teacher'?'Masuk Guru BK':registerMode?'Buat Akun Siswa':'Masuk Siswa';
+   if(loginRole==='teacher'&&registerMode){
+    registerMode=false;
+    $('registerFields').hidden=true;
+    $('regName').required=false;
+    $('regClass').required=false;
+    $('regTeacher').required=false;
+    $('authSubmit').textContent='Masuk';
+    $('authToggle').textContent='Buat Akun Siswa';
+   }
    accessCode.required=loginRole==='teacher';
    $('authMessage').textContent='';
   };
   options.append(button);
  });
  form.insertBefore(rolePicker,form.firstChild);
+ setTeacherSelect('regTeacher');
+ $('regTeacher').value='a';
  const teacherFields=document.createElement('div');
  teacherFields.hidden=true;
  const teacherLabel=document.createElement('label');
- teacherLabel.textContent='Profil yang dipilih';
- const teacherIdentity=document.createElement('p');
- teacherIdentity.className='teacher-small';
- teacherIdentity.textContent='Pilih profil Guru BK di atas.';
+ teacherLabel.textContent='Pilih akun Guru BK';
+ const teacherAccount=document.createElement('select');
+ teacherAccount.id='teacherAccount';
+ counselorSlots.forEach(teacher=>teacherAccount.add(new Option(teacher.name+' — '+teacher.className,teacher.id)));
+ teacherAccount.onchange=()=>{selectedTeacherSlot=teacherAccount.value};
+ const teacherHelp=document.createElement('p');
+ teacherHelp.className='teacher-small';
+ teacherHelp.textContent='Jika lupa kode akses, minta admin mengganti TEACHER_ACCESS_CODE.';
  const codeLabel=document.createElement('label');
  codeLabel.textContent='Kode akses Guru BK';
  const accessCode=document.createElement('input');
@@ -1330,7 +1344,7 @@ function friendExtract(text){
  accessCode.autocomplete='off';
  accessCode.maxLength=100;
  accessCode.setAttribute('aria-label','Kode akses Guru BK');
- teacherFields.append(teacherLabel,teacherIdentity,codeLabel,accessCode);
+ teacherFields.append(teacherLabel,teacherAccount,teacherHelp,codeLabel,accessCode);
  const submitRow=$('authSubmit').closest('p');
  form.insertBefore(teacherFields,submitRow);
 
@@ -1363,16 +1377,13 @@ function friendExtract(text){
   try{
    if(profile.role==='teacher'&&!alreadyVerified){
     if(loginRole!=='teacher')throw new Error('Pilih profil Guru BK yang sesuai sebelum masuk.');
-    if(teacherSelectionMade&&selectedTeacherSlot!==profile.teacher_slot)
+    if(selectedTeacherSlot!==profile.teacher_slot)
      throw new Error('Akun ini bukan milik '+teacherName(selectedTeacherSlot)+'. Pilih profil guru yang sesuai.');
-    let code=accessCode.value;
-    if(!code&&user.id){
-     code=window.prompt('Masukkan kode akses Guru BK untuk melanjutkan:')||'';
-    }
-    if(!code)throw new Error('Kode akses Guru BK wajib diisi.');
-    await verifyAccessCode(code);
-    sessionStorage.setItem(gateKey,'1');
-   }else if(profile.role==='student'&&loginRole==='teacher'&&!alreadyVerified){
+     const code=accessCode.value;
+     if(!code)throw new Error('Kode akses Guru BK wajib diisi.');
+     await verifyAccessCode(code);
+     sessionStorage.setItem(gateKey,'1');
+   }else if(profile.role==='student'&&loginRole==='teacher'){
     throw new Error('Profil ini bukan akun Guru BK. Pilih login Siswa.');
    }
   }catch(error){
@@ -1413,6 +1424,24 @@ function friendExtract(text){
   return oldLogout();
  };
 
+ const previousRenderProfile=renderProfile;
+ renderProfile=function(){
+  previousRenderProfile();
+  if(current?.role!=='student')return;
+  let studentDetails=$('profileStudentDetails');
+  if(!studentDetails){studentDetails=document.createElement('p');studentDetails.id='profileStudentDetails';$('profileRole').insertAdjacentElement('afterend',studentDetails)}
+  studentDetails.textContent='Kelas: '+(current.className||'Belum diisi')+' · Guru BK pendamping: '+teacherName(current.assigned_teacher_slot);
+ };
+ const previousSaveAssignment=saveAssignment;
+ saveAssignment=async function(){
+  await previousSaveAssignment();
+  if(current?.role==='student'&&$('assignmentMessage').textContent==='Guru pendamping tersimpan.'){
+   const counselorText='Guru BK pendampingmu: '+teacherName(current.assigned_teacher_slot)+'.';
+   $('checkinCounselor').textContent=counselorText;
+   $('exploreCounselor').textContent=counselorText;
+   $('profileStudentDetails').textContent='Kelas: '+(current.className||'Belum diisi')+' · '+counselorText;
+  }
+ };
  const previousRenderMeeting=renderMeeting;
  renderMeeting=function(){
   previousRenderMeeting();
@@ -1430,8 +1459,7 @@ function friendExtract(text){
   });
   $('requestDate').onchange=updateConsultDay;
   $('requestTeacher').onchange=updateConsultDay;
-  let scheduleText=$('meeting').querySelector('.schedule-card p');
-  if(scheduleText)scheduleText.textContent='Pilih slot 45 menit yang tersedia. Jadwal langsung masuk ke dashboard guru BK.';
+  $('requestPhone').value='';
   $('requestTime').replaceChildren(new Option('Pilih tanggal dan guru dahulu',''));
   void updateConsultDay();
   void renderStudentAppointments();
@@ -1455,18 +1483,25 @@ function friendExtract(text){
    return;
   }
   try{
-   const {data,error}=await supabaseClient.rpc('get_available_counseling_slots',{
+   const {data,error}=await supabaseClient.rpc('get_counseling_schedule',{
     p_teacher_slot:slot,
     p_appointment_date:date
    });
    if(error)throw error;
-   const slots=(data||[]).map(row=>row.start_time);
+   const slots=data||[];
    select.replaceChildren();
-   if(!slots.length){select.append(new Option('Semua slot sudah terisi',''));return}
-   slots.forEach(time=>select.append(new Option(time+'–'+addMinutes(time,45),time)));
+   if(!slots.length){select.append(new Option('Tidak ada slot tersisa hari ini',''));return}
+   slots.forEach(row=>{
+    const option=new Option(row.start_time+'–'+addMinutes(row.start_time,45)+(row.is_available?' · tersedia':' · sudah dipesan'),row.is_available?row.start_time:'');
+    option.disabled=!row.is_available;
+    select.append(option);
+   });
   }catch(error){
    select.replaceChildren(new Option('Gagal memuat jadwal',''));
-   $('requestMessage').textContent='Gagal memuat slot: '+(error.message||'periksa schema Supabase.');
+   const missingRpc=error.code==='PGRST202'||/could not find the function/i.test(error.message||'');
+   $('requestMessage').textContent=missingRpc
+    ? 'Fungsi jadwal Supabase belum terpasang. Jalankan ulang schema.sql pada project yang URL-nya ada di supabase-config.js.'
+    : 'Gagal memuat slot: '+(error.message||'periksa schema Supabase.');
   }
  }
  function addMinutes(time,minutes){
@@ -1478,7 +1513,9 @@ function friendExtract(text){
  sendRequest=async function(){
   if(current?.role!=='student')return;
   const slot=$('requestTeacher').value,date=$('requestDate').value,time=$('requestTime').value;
+  const phone=$('requestPhone').value.replace(/\D/g,'').replace(/^0/,'62');
   if(!date||!time){$('requestMessage').textContent='Pilih tanggal dan slot yang masih tersedia.';return}
+  if(!/^62[0-9]{7,13}$/.test(phone)){$('requestMessage').textContent='Masukkan nomor telepon yang valid, misalnya 081234567890 atau 6281234567890.';return}
   $('requestMessage').textContent='Menyimpan jadwal...';
   try{
    const {error}=await supabaseClient.rpc('book_counseling_appointment',{
@@ -1486,7 +1523,8 @@ function friendExtract(text){
     p_appointment_date:date,
     p_start_time:time,
     p_topic:$('requestTopic').value,
-    p_note:$('requestText').value.trim()
+    p_note:$('requestText').value.trim(),
+    p_student_phone:phone
    });
    if(error)throw error;
    $('requestMessage').textContent='Jadwal berhasil dibuat untuk '+teacherName(slot)+' pada '+date+' pukul '+time+'. Guru BK dapat langsung melihatnya di dashboard.';
@@ -1494,7 +1532,11 @@ function friendExtract(text){
    await updateConsultDay();
    await renderStudentAppointments();
   }catch(error){
-   $('requestMessage').textContent='Jadwal belum tersimpan: '+(error.message||'periksa koneksi Supabase.');
+    const missingRpc=error.code==='PGRST202'||/could not find the function/i.test(error.message||'');
+    const conflict=/slot jadwal tidak tersedia|baru saja dipesan/i.test(error.message||'');
+    $('requestMessage').textContent=missingRpc
+     ? 'Pemesanan belum tersedia karena fungsi RPC Supabase belum terpasang. Jalankan ulang schema.sql pada project yang benar.'
+     : conflict?'Slot tadi baru saja dipesan siswa lain. Pilih jam lain yang masih tersedia pada daftar.':'Jadwal belum tersimpan: '+(error.message||'periksa koneksi Supabase.');
    await updateConsultDay();
   }
  };
@@ -1545,7 +1587,7 @@ function friendExtract(text){
   host.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Memuat jadwal siswa...'}));
   try{
    const {data:appointments,error}=await supabaseClient.from('counseling_appointments')
-    .select('id,student_id,appointment_date,start_time,topic,note,status')
+    .select('id,student_id,appointment_date,start_time,student_phone,topic,note,status')
     .eq('teacher_slot',current.slot)
     .order('appointment_date',{ascending:true})
     .order('start_time',{ascending:true});
@@ -1553,14 +1595,14 @@ function friendExtract(text){
    const ids=[...new Set((appointments||[]).map(a=>a.student_id))];
    let profiles=[];
    if(ids.length){
-    const {data,error:profileError}=await supabaseClient.from('profiles').select('id,display_name').in('id',ids);
+    const {data,error:profileError}=await supabaseClient.from('profiles').select('id,display_name,class_name').in('id',ids);
     if(profileError)throw profileError;
     profiles= data||[];
    }
-   const names=new Map(profiles.map(profile=>[profile.id,profile.display_name]));
+   const studentDetails=new Map(profiles.map(profile=>[profile.id,{name:profile.display_name,className:profile.class_name}]));
    const active=(appointments||[]).filter(a=>a.status==='scheduled');
    const completed=(appointments||[]).filter(a=>a.status==='completed');
-   const today=new Date().toISOString().slice(0,10);
+   const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
    $('tCountStudents').textContent=ids.length;
    $('tCountPending').textContent=active.filter(a=>a.appointment_date>=today).length;
    $('tCountScheduled').textContent=completed.length;
@@ -1568,10 +1610,12 @@ function friendExtract(text){
    if(!appointments?.length)host.append(Object.assign(document.createElement('p'),{textContent:'Belum ada siswa yang memilih jadwal konsultasi.'}));
    (appointments||[]).forEach(item=>{
     const card=document.createElement('article');card.className='teacher-record';
-    const title=document.createElement('h3');title.textContent=(names.get(item.student_id)||'Siswa')+' · '+item.topic;
+    const student=studentDetails.get(item.student_id);
+    const title=document.createElement('h3');title.textContent=(student?.name||'Siswa')+(student?.className?' · '+student.className:'')+' · '+item.topic;
     const time=document.createElement('p');time.textContent=formatAppointmentDate(item.appointment_date)+' · '+appointmentTime(item.start_time)+' WIB';
     const state=document.createElement('p');state.textContent=item.status==='completed'?'Selesai':item.status==='cancelled'?'Dibatalkan':'Terjadwal';
     card.append(title,time,state);
+    if(item.student_phone){const phone=document.createElement('p');phone.textContent='Telepon siswa: '+item.student_phone;card.append(phone)}
     if(item.note){const note=document.createElement('p');note.textContent='Pesan siswa: '+item.note;card.append(note)}
     if(item.status==='scheduled'){
      const action=document.createElement('button');action.type='button';action.className='btn secondary';action.textContent='Tandai selesai';
@@ -1590,7 +1634,8 @@ function friendExtract(text){
    if(!upcoming.length)$('teacherConfirmedList').append(Object.assign(document.createElement('p'),{textContent:'Tidak ada jadwal mendatang.'}));
    upcoming.forEach(item=>{
     const card=document.createElement('article');card.className='teacher-record';
-    const line=document.createElement('strong');line.textContent=(names.get(item.student_id)||'Siswa')+' — '+formatAppointmentDate(item.appointment_date)+' · '+appointmentTime(item.start_time);
+    const student=studentDetails.get(item.student_id);
+    const line=document.createElement('strong');line.textContent=(student?.name||'Siswa')+(student?.className?' · '+student.className:'')+' — '+formatAppointmentDate(item.appointment_date)+' · '+appointmentTime(item.start_time);
     card.append(line);$('teacherConfirmedList').append(card);
    });
   }catch(error){
