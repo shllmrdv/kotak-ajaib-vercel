@@ -1283,7 +1283,7 @@ function friendExtract(text){
  let loginRole='student',selectedTeacherSlot='a';
  const teacherGateKey=id=>'ka_v7_teacher_gate_'+id;
  const loginStyle=document.createElement('style');
- loginStyle.textContent='.teacher-login-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.teacher-login-option{margin:0;min-height:44px}.teacher-login-option.selected{background:#7454a5;color:#fff;border-color:#7454a5}.teacher-login-picker{margin-bottom:14px}.teacher-metrics{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.teacher-metric{min-width:0;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px}.teacher-metric small{line-height:1.35;text-wrap:balance}.teacher-metric strong{line-height:1.1}@media(max-width:640px){.teacher-metrics{grid-template-columns:1fr}.teacher-metric{min-height:82px}}';
+ loginStyle.textContent='.teacher-login-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.teacher-login-option{margin:0;min-height:44px}.teacher-login-option.selected{background:#7454a5;color:#fff;border-color:#7454a5}.teacher-login-picker{margin-bottom:14px}.teacher-metrics{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.teacher-metric{min-width:0;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px}.teacher-metric small{line-height:1.35;text-wrap:balance}.teacher-metric strong{line-height:1.1}#teacherExplore,#teacherConsult,#teacherStudents,#teacherInterests{width:min(1080px,95%);margin:22px auto 70px}#teacherExplore .teacher-tiles{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}#teacherExplore .teacher-tile{min-width:0;min-height:220px;display:flex;flex-direction:column}#teacherExplore .teacher-tile p{margin-bottom:0}@media(max-width:850px){#teacherExplore .teacher-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.teacher-metrics{grid-template-columns:1fr}.teacher-metric{min-height:82px}}@media(max-width:580px){#teacherExplore .teacher-tiles{grid-template-columns:1fr}#teacherExplore .teacher-tile{min-height:unset}}';
  document.head.append(loginStyle);
  const form=$('authForm');
  const rolePicker=document.createElement('div');
@@ -1396,7 +1396,7 @@ function friendExtract(text){
   }
   accessCode.value='';
   await activateBeforeGate(user);
-  if(current?.role==='teacher')show('teacherConsult');
+  if(current?.role==='teacher')show('teacherExplore');
  };
 
  const previousShow=show;
@@ -1414,7 +1414,7 @@ function friendExtract(text){
  $('navExplore').setAttribute('onclick',"show(current?.role==='teacher'?'teacherConsult':'explore')");
  const previousStart=start;
  start=function(){
-  if(current?.role==='teacher')show('teacherConsult');
+  if(current?.role==='teacher')show('teacherExplore');
   else previousStart();
  };
 
